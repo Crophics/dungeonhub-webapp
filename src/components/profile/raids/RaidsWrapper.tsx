@@ -1,7 +1,7 @@
 "use client"
 
 import { Collection } from "@discordjs/collection"
-import { useCallback, useEffect, useMemo, useRef } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import styled from "styled-components"
 import { usePageProps } from "~/components/PageWrapper"
 import { TabSelector } from "~/components/TabSelector"
@@ -115,10 +115,15 @@ export const RaidsWrapper = () => {
         return coll
     }, [activities, isLoadingActivities])
 
-    // While a history loads, the API already counts the clears that Bungie lists and that are not stored yet
+    // While a history loads, the API already counts the clears that Bungie lists and that are not stored yet. Its
+    // totals stay in use afterwards, because the last stored runs reach the list a moment after loading ends.
     const { isLoading: isProfileLoading } = useProfileLoading()
+    const [usesApiTotals, setUsesApiTotals] = useState(false)
+    useEffect(() => {
+        if (isProfileLoading) setUsesApiTotals(true)
+    }, [isProfileLoading])
     const totalClearsByRaid = useMemo(() => {
-        if (!isProfileLoading) return null
+        if (!usesApiTotals) return null
 
         const totals = new Collection<number, number>()
         players.forEach(p => {
@@ -128,7 +133,7 @@ export const RaidsWrapper = () => {
             })
         })
         return totals
-    }, [isProfileLoading, players])
+    }, [usesApiTotals, players])
 
     const { validatedSearchParams, set } = useQueryParams<{
         tab: TabTitle
