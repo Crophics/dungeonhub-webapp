@@ -29,7 +29,7 @@ export default function Footer() {
                 <p>
                     Built on the open-source{" "}
                     <Link
-                        href="https://github.com/Raid-Hub"
+                        href="https://github.com/Raid-Hub/Services"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-extrabold">
@@ -37,6 +37,7 @@ export default function Footer() {
                     </Link>{" "}
                     project
                 </p>
+                <p className="text-xs text-zinc-600">Not affiliated with RaidHub or Bungie, Inc.</p>
                 <p>
                     DungeonHub <span className="text-zinc-400">{version}</span>
                 </p>

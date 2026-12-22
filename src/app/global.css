@@ -150,6 +150,13 @@ html body[data-scroll-locked] {
     --min-body-height: calc(100svh - (var(--header-height)) - (var(--footer-height)));
 }
 
+/* the footer credit and disclaimer wrap on narrow screens */
+@media (width < 40rem) {
+    :root {
+        --footer-height: 6rem;
+    }
+}
+
 /* colors for profile ranks */
 @source inline('bg-{pink,violet,sky,teal,yellow,gray,orange,stone}-{400,500}/80');
 
