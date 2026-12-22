@@ -1,40 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>DungeonHub</title>
   <defs>
-    <linearGradient id="dh-edge" x1="128" y1="20" x2="200" y2="236" gradientUnits="userSpaceOnUse">
+    <linearGradient id="dh-blue" x1="60" y1="16" x2="196" y2="250" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#7dd3fc"/>
       <stop offset="0.45" stop-color="#38bdf8"/>
       <stop offset="1" stop-color="#2563eb"/>
     </linearGradient>
-    <linearGradient id="dh-node" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e0f2fe"/>
-      <stop offset="1" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="dh-portal" x1="128" y1="118" x2="128" y2="196" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.95"/>
-      <stop offset="0.55" stop-color="#1d4ed8" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="#0b1530"/>
+    <radialGradient id="dh-core" cx="128" cy="104" r="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="0.6" stop-color="#1d4ed8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0b1530" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dh-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0.15"/>
     </linearGradient>
   </defs>
 
-  <!-- prism facets: each guardian is linked to the portal -->
-  <g stroke="url(#dh-edge)" stroke-width="7" stroke-linecap="round" opacity="0.55">
-    <path d="M128 48 L128 118"/>
-    <path d="M36 210 L106 172"/>
-    <path d="M220 210 L150 172"/>
+  <!-- light inside the emblem -->
+  <circle cx="128" cy="118" r="86" fill="url(#dh-core)"/>
+
+  <!-- radiating light lines around the ring -->
+  <path d="M198.3 196.0 L209.0 207.9 M161.3 217.6 L166.4 232.7 M128.0 223.0 L128.0 239.0 M94.7 217.6 L89.6 232.7 M57.7 196.0 L47.0 207.9" stroke="url(#dh-ray)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>
+  <path d="M28.4 81.7 L20.9 79.0 M46.8 49.9 L40.7 44.7 M75.0 26.2 L71.0 19.3 M181.0 26.2 L185.0 19.3 M209.2 49.9 L215.3 44.7 M227.6 81.7 L235.1 79.0" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.35"/>
+
+  <!-- emblem ring -->
+  <circle cx="128" cy="118" r="94" fill="none" stroke="url(#dh-blue)" stroke-width="14"/>
+  <circle cx="128" cy="118" r="81" fill="none" stroke="#7dd3fc" stroke-width="2" opacity="0.35"/>
+
+  <!-- portcullis: bars ending in spear points that pierce the bottom of the ring; the dark outline cuts the ring -->
+  <g stroke="#0b1530" stroke-width="6" stroke-linejoin="miter" fill="none">
+    <path d="M77 60 H89 V206 L95.6 206 L83 236 L70.4 206 L77 206 Z M107 60 H119 V206 L125.6 206 L113 249 L100.4 206 L107 206 Z M137 60 H149 V206 L155.6 206 L143 249 L130.4 206 L137 206 Z M167 60 H179 V206 L185.6 206 L173 236 L160.4 206 L167 206 Z"/>
   </g>
-
-  <!-- fireteam triangle -->
-  <path d="M128 42 L226 214 L30 214 Z" fill="none" stroke="url(#dh-edge)" stroke-width="16" stroke-linejoin="miter"/>
-
-  <!-- dungeon portal: a gated arch at the centroid -->
-  <path d="M104 196 V150 L128 118 L152 150 V196 Z" fill="url(#dh-portal)" stroke="url(#dh-edge)" stroke-width="7" stroke-linejoin="miter"/>
-  <path d="M128 134 L140 151 V188 H116 V151 Z" fill="#e0f2fe" opacity="0.18"/>
-
-  <!-- three guardians -->
-  <g fill="url(#dh-node)" stroke="#0b1530" stroke-width="5" stroke-linejoin="miter">
-    <path d="M128 14 L150 42 L128 70 L106 42 Z"/>
-    <path d="M30 186 L52 214 L30 242 L8 214 Z"/>
-    <path d="M226 186 L248 214 L226 242 L204 214 Z"/>
+  <g fill="url(#dh-blue)">
+    <path d="M77 60 H89 V206 L95.6 206 L83 236 L70.4 206 L77 206 Z M107 60 H119 V206 L125.6 206 L113 249 L100.4 206 L107 206 Z M137 60 H149 V206 L155.6 206 L143 249 L130.4 206 L137 206 Z M167 60 H179 V206 L185.6 206 L173 236 L160.4 206 L167 206 Z"/>
+    <!-- crossbars: with the lintel they frame a 3x2 grid -->
+    <rect x="74" y="114" width="108" height="10"/>
+    <rect x="74" y="156" width="108" height="10"/>
+    <!-- wide lintel, meeting the ring -->
+    <path d="M56 58 H200 L194 80 H62 Z"/>
   </g>
+  <path d="M64 60 H192" stroke="#e0f2fe" stroke-width="3" opacity="0.55"/>
 </svg>

@@ -38,7 +38,7 @@ export const theme: DefaultTheme = {
         background: {
             light: "rgb(107, 107, 107)",
             medium: "rgb(51, 51, 51)",
-            dark: "rgb(12, 12, 14)",
+            dark: "rgb(8, 8, 8)",
             brandDim: "#38BDF840",
             error: "#f3453f",
             info: "rgb(37, 150, 190)",
