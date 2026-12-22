@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="b" x1="56" y1="16" x2="200" y2="240" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7dd3fc"/><stop offset="0.45" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/>
+    <linearGradient id="dh-grad" x1="48" y1="20" x2="208" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.45" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2563eb"/>
     </linearGradient>
   </defs>
-  <!-- simplified for 16-32px: heavier ring, flared lintel, one crossbar, three thick bars with points, no sweeps -->
-  <circle cx="128" cy="128" r="112" fill="none" stroke="url(#b)" stroke-width="28"/>
-  <path d="M54 52 H202 L188 84 H68 Z" fill="url(#b)"/>
-  <rect x="70" y="116" width="116" height="20" fill="url(#b)"/>
-  <path d="M77 84 H99 V166 L108.9 166 L88 200 L67.1 166 L77 166 Z M117 84 H139 V166 L148.9 166 L128 200 L107.1 166 L117 166 Z M157 84 H179 V166 L188.9 166 L168 200 L147.1 166 L157 166 Z" fill="#e0f2fe"/>
+  <!-- same emblem with a heavier ring for 16-32px favicons -->
+  <circle cx="128" cy="128" r="108" fill="none" stroke="url(#dh-grad)" stroke-width="22"/>
+  <g fill="url(#dh-grad)">
+    <path d="M58 58 H198 L188 78 H68 Z"/>
+    <rect x="73" y="108" width="110" height="16"/>
+    <rect x="73" y="144" width="110" height="16"/>
+    <path d="M73 78 H91 V176 L97 176 L82 194 L67 176 L73 176 Z M119 78 H137 V184 L143 184 L128 204 L113 184 L119 184 Z M165 78 H183 V176 L189 176 L174 194 L159 176 L165 176 Z"/>
+  </g>
 </svg>
