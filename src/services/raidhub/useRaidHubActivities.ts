@@ -31,7 +31,10 @@ async function getActivities({
         { membershipId },
         { cursor, count: cursor ? 2000 : 250 },
         {
-            headers: authHeaders
+            headers: authHeaders,
+            // Revalidate with the API instead of reusing the browser's HTTP cache: older pages change while
+            // backfills and missed-PGCR retries store runs, and a cached page hid newly stored clears.
+            cache: "no-cache"
         }
     )
     return response.response
@@ -135,7 +138,8 @@ export const useRaidHubActivities = (
         const additionalQueries = cursors.map((cursors, membershipId) =>
             Array.from(cursors).map(c =>
                 createQuery(membershipId, c, {
-                    staleTime: Infinity,
+                    // Older pages still change while history is backfilled, so they are refetched when stale.
+                    staleTime: 300_000,
                     refetchOnWindowFocus: false,
                     refetchOnReconnect: false,
                     onSuccess: updateCursors
@@ -189,13 +193,13 @@ export const useRaidHubActivities = (
     return useMemo(
         () => ({
             refresh: () => {
+                // Every page of these players, cursor pages included, so a refresh shows newly stored older runs
                 const predicate = (query: Query) => {
                     return (
                         query.queryKey[0] === "raidhub" &&
                         query.queryKey[1] === "player" &&
                         query.queryKey[2] === "activities" &&
-                        membershipIds.includes(query.queryKey[3] as string) &&
-                        query.queryKey[4] === ""
+                        membershipIds.includes(query.queryKey[3] as string)
                     )
                 }
 
