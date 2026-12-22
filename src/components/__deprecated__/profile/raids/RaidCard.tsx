@@ -10,6 +10,7 @@ import { useLocale } from "~/components/providers/LocaleManager"
 import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManager"
 import { basicActivityFilter, useRaidTags } from "~/hooks/profile/useRaidTags"
 import { useTimeout } from "~/hooks/util/useTimeout"
+import { LOWMAN_MAX_PLAYERS, isWithinFireteam } from "~/lib/activity/fireteam"
 import {
     type RaidHubInstanceForPlayer,
     type RaidHubWorldFirstEntry
@@ -31,14 +32,11 @@ export default function RaidCard({
     isExpanded?: boolean
 }) {
     const { activities, isLoadingActivities, raidId, versionId } = useRaidCardContext()
-    const { getVersionString, resprisedRaidIds, isChallengeMode, getActivityDefinition } =
-        useRaidHubManifest()
+    const { getVersionString, getActivityDefinition } = useRaidHubManifest()
     const { locale } = useLocale()
 
     const displayVersionId = versionId ?? raidId
     const activityDefinition = getActivityDefinition(raidId)
-
-    const isReprisedRaid = resprisedRaidIds.includes(raidId)
 
     const [hoveredTag, setHoveredTag] = useState<string | null>(null)
 
@@ -60,7 +58,10 @@ export default function RaidCard({
             return leaderboardEntry
         }
 
-        const elligibleActs = activities?.filter(a => !a.isBlacklisted && a.player.completed)
+        // Contest and Day One are team placements: runs with more players than a fireteam never count (D3).
+        const elligibleActs = activities?.filter(
+            a => !a.isBlacklisted && a.player.completed && isWithinFireteam(a.playerCount)
+        )
         if (!elligibleActs || elligibleActs.size === 0) return null
 
         const getEarliest = (col?: Collection<string, RaidHubInstanceForPlayer>) => {
@@ -71,32 +72,21 @@ export default function RaidCard({
             )
         }
 
-        // Priority: challenge (for reprised raids) -> contest day one -> contest -> day one -> week one
-        let instance = null
-
-        if (isReprisedRaid) {
-            instance = getEarliest(elligibleActs.filter(a => isChallengeMode(a.versionId)))
-        }
-
-        if (!instance) {
-            instance =
-                getEarliest(elligibleActs.filter(a => a.isContest && a.isDayOne)) ??
-                getEarliest(elligibleActs.filter(a => a.isContest)) ??
-                getEarliest(elligibleActs.filter(a => a.isDayOne)) ??
-                getEarliest(elligibleActs.filter(a => a.isWeekOne))
-        }
+        // Priority: contest on day one -> contest -> day one
+        const instance =
+            getEarliest(elligibleActs.filter(a => a.isContest && a.isDayOne)) ??
+            getEarliest(elligibleActs.filter(a => a.isContest)) ??
+            getEarliest(elligibleActs.filter(a => a.isDayOne))
 
         if (!instance) return null
 
         return {
             instanceId: instance.instanceId,
             isDayOne: instance.isDayOne,
-            isWeekOne: instance.isWeekOne,
             isContest: instance.isContest,
-            isChallengeMode: isChallengeMode(instance.versionId),
             rank: null
         }
-    }, [activities, isReprisedRaid, isChallengeMode, leaderboardEntry, activityDefinition])
+    }, [activities, leaderboardEntry, activityDefinition])
 
     const { fastestFullClear, averageClear, stats } = useMemo(() => {
         const freshFulls = activities?.filter(basicActivityFilter).filter(a => a.fresh)
@@ -115,7 +105,7 @@ export default function RaidCard({
                 acc.timePlayedSeconds += curr.player.timePlayedSeconds
                 if (curr.player.completed) {
                     acc.sherpas += curr.player.sherpas
-                    if (curr.playerCount <= 3) {
+                    if (curr.playerCount <= LOWMAN_MAX_PLAYERS) {
                         acc.lowmans++
                     }
                 }
@@ -147,10 +137,8 @@ export default function RaidCard({
                         <RaceTagLabel
                             rank={firstContestClear.rank}
                             instanceId={firstContestClear.instanceId}
-                            isChallenge={firstContestClear.isChallengeMode}
                             isDayOne={firstContestClear.isDayOne}
                             isContest={firstContestClear.isContest}
-                            isWeekOne={firstContestClear.isWeekOne}
                             setActiveId={setHoveredTag}
                         />
                     )}
@@ -174,9 +162,7 @@ export default function RaidCard({
                         ))}
                     </div>
                     <span className={styles["card-title"]}>
-                        {activityDefinition?.isRaid
-                            ? activityDefinition.name
-                            : getVersionString(displayVersionId)}
+                        {activityDefinition?.name ?? getVersionString(displayVersionId)}
                     </span>
                 </div>
             </div>
@@ -253,7 +239,7 @@ export default function RaidCard({
                                 name="Looted"
                             /> */}
                         </div>
-                        {activityDefinition?.isRaid && !activityDefinition.isSunset && (
+                        {activityDefinition?.isDungeon && !activityDefinition.isSunset && (
                             <WeeklyProgress raid={activityDefinition.id} />
                         )}
                     </>

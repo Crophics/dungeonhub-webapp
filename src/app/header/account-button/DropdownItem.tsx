@@ -9,7 +9,7 @@ export const DropdownLink = (props: { href: string; title: string }) => (
     <Link href={props.href} style={{ width: "100%" }}>
         <DropdownItemContainer>
             <DropDownTitle>{props.title}</DropDownTitle>
-            <RightChevron color="orange" sx={24} />
+            <RightChevron color="brand" sx={24} />
         </DropdownItemContainer>
     </Link>
 )
@@ -17,7 +17,7 @@ export const DropdownLink = (props: { href: string; title: string }) => (
 export const DropdownButton = (props: { onClick: () => void; title: string }) => (
     <DropdownItemContainer onClick={props.onClick}>
         <DropDownTitle>{props.title}</DropDownTitle>
-        <RightChevron color="orange" sx={24} />
+        <RightChevron color="brand" sx={24} />
     </DropdownItemContainer>
 )
 
@@ -30,7 +30,7 @@ const DropdownItemContainer = styled(Flex)`
     &:hover {
         background-color: color-mix(
             in srgb,
-            ${({ theme }) => theme.colors.highlight.orange},
+            ${({ theme }) => theme.colors.highlight.brand},
             #0000 60%
         );
     }

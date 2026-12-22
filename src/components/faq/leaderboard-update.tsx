@@ -9,7 +9,7 @@ export const LeaderboardUpdateAnswer = () => {
                 minute: "2-digit",
                 timeZoneName: "shortGeneric"
             })}
-            . If you have recently completed a raid, it will not count towards your clears rank
+            . If you have recently completed a dungeon, it will not count towards your clears rank
             until the next daily refresh.
         </p>
     )

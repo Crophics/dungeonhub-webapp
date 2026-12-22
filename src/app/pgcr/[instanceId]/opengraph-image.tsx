@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { notFound } from "next/navigation"
 import { ImageResponse } from "next/og"
-import { FallbackSplash } from "~/components/CloudflareImage"
 import { getMetaData, prefetchActivity } from "~/lib/pgcr/server"
 import { type PGCRPageProps } from "~/lib/pgcr/types"
 import { saferFetch } from "~/lib/server/saferFetch"
 import { baseUrl } from "~/lib/server/utils"
+import { SPLASH_PLACEHOLDER_PNG_URL, SPLASH_PLACEHOLDER_URL } from "~/lib/splash"
 import { prefetchManifest } from "~/services/raidhub/prefetchRaidHubManifest"
 import { bungieIconUrl, getBungieDisplayName } from "~/util/destiny"
 import { secondsToHMS } from "~/util/presentation/formatting"
@@ -30,13 +30,20 @@ export default async function Image({ params: { instanceId } }: PGCRPageProps) {
     }
 
     const { ogTitle, dateString } = getMetaData(activity)
-    const imageVariants = manifest.splashUrls[activity.activityId]
-    const backgroundImageUrl =
+    // The OG renderer needs an absolute raster URL; the API's no-CDN placeholder is a relative SVG.
+    const imageVariants = manifest.splashUrls[activity.activityId]?.filter(
+        v => v.url !== SPLASH_PLACEHOLDER_URL
+    )
+    const variantUrl =
         imageVariants?.find(v => v.size === "medium")?.url ??
         imageVariants?.find(v => v.size === "small")?.url ??
         imageVariants?.find(v => v.size === "large")?.url ??
-        imageVariants?.[0]?.url ??
-        FallbackSplash
+        imageVariants?.[0]?.url
+    const backgroundImageUrl = variantUrl
+        ? variantUrl.startsWith("/")
+            ? baseUrl + variantUrl
+            : variantUrl
+        : baseUrl + SPLASH_PLACEHOLDER_PNG_URL
 
     return new ImageResponse(
         (
@@ -189,7 +196,7 @@ export default async function Image({ params: { instanceId } }: PGCRPageProps) {
                                 margin: 0,
                                 fontSize: 20
                             }}>
-                            RaidHub
+                            DungeonHub
                         </h3>
                         <div
                             style={{
@@ -228,7 +235,7 @@ export default async function Image({ params: { instanceId } }: PGCRPageProps) {
                     {activity.leaderboardRank && (
                         <div
                             style={{
-                                backgroundColor: "rgb(201, 125, 2)",
+                                backgroundColor: "#2563eb",
                                 color: "white",
                                 padding: 4,
                                 borderRadius: 4

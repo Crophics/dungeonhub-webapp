@@ -60,6 +60,7 @@ body {
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-raidhub: var(--raidhub);
+    --color-raidhub-strong: var(--raidhub-strong);
     --color-hyperlink: var(--hyperlink);
 
     --spacing-header: var(--header-height);
@@ -99,10 +100,13 @@ html body[data-scroll-locked] {
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(0.29 0 0 / 0.98);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.42 0 none / 0.61);
-    --hyperlink: oklch(0.74 0.1485 57.89);
+    /* DungeonHub accent scale: sky-300 #7dd3fc (links), sky-400 #38bdf8 (brand), sky-500 #0ea5e9 (rings),
+       blue-600 #2563eb (solid fills under white text). */
+    --ring: oklch(0.685 0.169 237.323 / 0.6);
+    --hyperlink: oklch(0.828 0.111 230.318);
     /* custom colors */
-    --raidhub: oklch(0.67 0.1564 54.62);
+    --raidhub: oklch(0.746 0.16 232.661);
+    --raidhub-strong: oklch(0.546 0.245 262.881);
     /* chart */
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
@@ -114,7 +118,7 @@ html body[data-scroll-locked] {
     --sidebar-background: oklch(0.21 0 none);
     --sidebar-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(0.205 0 0);
-    --sidebar-ring: oklch(0.79 0.1379 49.9);
+    --sidebar-ring: oklch(0.685 0.169 237.323);
     --sidebar-accent: oklch(0.38 0.0014 17.22 / 0.19);
     --sidebar-accent-foreground: oklch(0.985 0 0);
     /* sizing */

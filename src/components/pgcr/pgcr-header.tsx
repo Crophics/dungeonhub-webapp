@@ -2,6 +2,8 @@
 
 import { CheckCircle, Clock, MapPin, TriangleAlert, Users, XCircle } from "lucide-react"
 import { usePGCRContext } from "~/hooks/pgcr/ClientStateManager"
+import { FIRETEAM_SIZE } from "~/lib/activity/fireteam"
+import { DungeonVersion, isRiteOfTheNineVersion } from "~/lib/activity/versions"
 import { getPgcrDisplayTitle } from "~/lib/pgcr/formatting"
 import { formatTimeRangeTitle } from "~/lib/pgcr/time-range-title"
 import { cn } from "~/lib/tw"
@@ -21,7 +23,7 @@ export const PGCRHeader = () => {
     const completedCount = data.players.reduce((acc, player) => +player.completed + acc, 0)
 
     return (
-        <PGCRHeaderBackground activityId={data.activityId} versionId={data.versionId}>
+        <PGCRHeaderBackground activityId={data.activityId}>
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30 backdrop-blur-[2px]" />
             <CardHeader className="relative z-10 flex flex-col gap-2 p-2 md:p-6">
                 <div className="inline-flex gap-4">
@@ -73,10 +75,20 @@ export const PGCRHeader = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                    {data.metadata.isRaid && (
+                    {(data.versionId !== DungeonVersion.Standard || data.isContest) && (
                         <Badge
                             variant="secondary"
-                            className="bg-primary/90 text-primary-foreground text-sm">
+                            title={
+                                isRiteOfTheNineVersion(data.versionId)
+                                    ? "Rite of the Nine difficulty tier"
+                                    : undefined
+                            }
+                            className={cn(
+                                "text-sm",
+                                isRiteOfTheNineVersion(data.versionId)
+                                    ? "bg-teal-700/90 text-teal-50"
+                                    : "bg-primary/90 text-primary-foreground"
+                            )}>
                             {data.isContest ? "Contest" : data.metadata.versionName}
                         </Badge>
                     )}
@@ -100,10 +112,14 @@ export const PGCRHeader = () => {
                             {secondsToHMS(data.duration, false)}
                         </span>
                     </div>
-                    {(data.playerCount > 3 || !data.completed) && (
+                    {(data.playerCount > FIRETEAM_SIZE || !data.completed) && (
                         <Badge
                             variant="outline"
-                            title={`${completedCount} of ${data.playerCount} players completed the activity`}
+                            title={
+                                data.playerCount > FIRETEAM_SIZE
+                                    ? `${completedCount} of ${data.playerCount} players completed the activity. Runs with more than ${FIRETEAM_SIZE} players are not eligible for lowman tags or team leaderboards.`
+                                    : `${completedCount} of ${data.playerCount} players completed the activity`
+                            }
                             className="bg-background/70 flex items-center gap-1 border-zinc-700 whitespace-nowrap">
                             <Users className="h-3 w-3" />
                             <span>{data.playerCount} Players</span>

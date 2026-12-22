@@ -5,19 +5,14 @@ import { useRaidHubManifest } from "../providers/RaidHubManifestManager"
 
 export const PGCRHeaderBackground = ({
     activityId,
-    versionId,
     children
 }: {
     activityId: number
-    versionId: number
     children: React.ReactNode
 }) => {
-    const { getImageVariantsForActivity, getImageVariantsForVersion, pantheonVersions } =
-        useRaidHubManifest()
+    const { getImageVariantsForActivity } = useRaidHubManifest()
 
-    const imageVariants = pantheonVersions.includes(versionId)
-        ? getImageVariantsForVersion(versionId)
-        : getImageVariantsForActivity(activityId)
+    const imageVariants = getImageVariantsForActivity(activityId)
 
     const variant = imageVariants.find(v => v.size === "small") ?? imageVariants[0]
     const backgroundImageUrl = variant?.url ?? FallbackSplash

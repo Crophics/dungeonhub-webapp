@@ -1,6 +1,7 @@
 "use client"
 
 import Markdown from "react-markdown"
+import { ExtLink, TooltipWrapper } from "~/app/leaderboards/LeaderboardSplashComponents"
 import { useDialog } from "~/components/Dialog"
 import { Panel } from "~/components/__deprecated__/Panel"
 import { Flex } from "~/components/__deprecated__/layout/Flex"
@@ -12,14 +13,13 @@ import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManage
 import { SpeedrunVariables, type RTABoardCategory } from "~/lib/speedrun/speedrun-com-mappings"
 import { useSpeedrunComRules } from "~/services/speedrun-com/useSpeedrunComRules"
 import { includedIn } from "~/util/helpers"
-import { ExtLink, TooltipWrapper } from "../../../../LeaderboardSplashComponents"
 
 export const SpeedrunComControls = (props: {
     raidId: number
     raidPath: string
     category?: RTABoardCategory
 }) => {
-    const { sunsetRaidIds, getActivityString } = useRaidHubManifest()
+    const { sunsetDungeonIds, getActivityString } = useRaidHubManifest()
     const { Dialog: RulesDialog, open: openRules } = useDialog()
 
     const getURL = () => {
@@ -59,7 +59,7 @@ export const SpeedrunComControls = (props: {
                     <TooltipWrapper id="src-rules" title="Category Rules">
                         <RulesIcon sx={25} onClick={openRules} pointer />
                     </TooltipWrapper>
-                    {!includedIn(sunsetRaidIds, props.raidId) && (
+                    {!includedIn(sunsetDungeonIds, props.raidId) && (
                         <TooltipWrapper id="src-submit" title="Submit Run">
                             <ExtLink href={getSubmitRunURL()}>
                                 <UploadIcon sx={25} />

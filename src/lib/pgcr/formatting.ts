@@ -43,25 +43,4 @@ export const formatKdRelativeToAveragePercentage = (
     return lift >= 0 ? `+${rounded}%` : `${rounded}%`
 }
 
-type PgcrTitleMetadata = {
-    isRaid: boolean
-    activityName: string
-    versionName: string
-}
-
-/** Pantheon activity names include a season suffix (e.g. "Pantheon: Monument of Triumph"). */
-export const getPgcrShortActivityName = (activityName: string) => {
-    const colonIndex = activityName.indexOf(":")
-    return colonIndex === -1 ? activityName : activityName.slice(0, colonIndex).trim()
-}
-
-export const getPantheonDisplayName = (activityName: string, versionName: string) =>
-    `${getPgcrShortActivityName(activityName)}: ${versionName}`
-
-export const getPgcrDisplayTitle = ({ isRaid, activityName, versionName }: PgcrTitleMetadata) => {
-    if (isRaid) {
-        return activityName
-    }
-
-    return getPantheonDisplayName(activityName, versionName)
-}
+export const getPgcrDisplayTitle = ({ activityName }: { activityName: string }) => activityName

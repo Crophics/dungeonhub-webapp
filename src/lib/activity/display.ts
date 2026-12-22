@@ -1,5 +1,6 @@
-import { getPantheonDisplayName } from "~/lib/pgcr/formatting"
-import { Tag } from "~/models/tag"
+import { StatusLabel } from "~/models/tag"
+import { getAchievementTags, getStatusLabel } from "./tags"
+import { DungeonVersion, isRiteOfTheNineVersion } from "./versions"
 
 export type ActivityDisplayInput = {
     activityId: number
@@ -8,36 +9,36 @@ export type ActivityDisplayInput = {
     flawless: boolean | null
     versionId: number
     isContest: boolean
+    isDayOne?: boolean
     completed: boolean
 }
 
 export type ActivityDisplayContext = {
     getActivityString: (activityId: number) => string
     getVersionString: (versionId: number) => string
-    getCheckpointName: (activityId: number, versionId?: number) => string | null
-    pantheonVersions: readonly number[]
+    getCheckpointName: (activityId: number) => string | null
 }
 
 export type ActivityDisplayParts = {
     title: string
+    /** Version shown next to the title: Rite of the Nine tiers and any non-Standard version without its own tag. */
     versionLabel: string | null
+    /** Achievement tags, then the Rite of the Nine tier when the title is hidden, then a neutral status label. */
     tags: string[]
+    /** Final-encounter name, for describing a Checkpoint label. */
+    checkpointName: string | null
 }
 
-/** Version-specific labels (Challenge, etc.) that belong in the title, not attempt tags. */
-const getIntrinsicVersionLabel = (
-    versionId: number,
-    versionName: string,
-    isContest: boolean
-): string | null => {
-    if (isContest || versionName === Tag.CONTEST || versionName === Tag.MASTER) {
+/** Master and Contest are achievement tags, and Standard needs no label. */
+const getIntrinsicVersionLabel = (versionId: number, versionName: string): string | null => {
+    if (
+        versionId === DungeonVersion.Standard ||
+        versionId === DungeonVersion.Master ||
+        versionId === DungeonVersion.Contest ||
+        versionName === "Unknown"
+    ) {
         return null
     }
-
-    if (versionId === 1 || versionName === "Unknown") {
-        return null
-    }
-
     return versionName
 }
 
@@ -45,87 +46,43 @@ export const getActivityDisplayParts = (
     activity: ActivityDisplayInput,
     ctx: ActivityDisplayContext,
     opts?: {
+        /** Show the neutral Full label on fresh, non-flawless clears. */
         includeFresh?: boolean
         excludeTitle?: boolean
-        /** History rows use the boss name alone; PGCR-style titles elsewhere. */
-        pantheonTitleStyle?: "boss" | "full"
     }
 ): ActivityDisplayParts | null => {
-    const activityName = ctx.getActivityString(activity.activityId)
     const versionName = ctx.getVersionString(activity.versionId)
-    const isPantheon = ctx.pantheonVersions.includes(activity.versionId)
-    const tags: string[] = []
+    const versionLabel = getIntrinsicVersionLabel(activity.versionId, versionName)
 
-    const wishWall =
-        activityName === "Last Wish" &&
-        activity.playerCount <= 2 &&
-        activity.fresh &&
-        activity.completed
-
-    if (activity.completed) {
-        if (activity.fresh && !activity.flawless && opts?.includeFresh) {
-            tags.push(Tag.FRESH)
-        }
-        switch (activity.playerCount) {
-            case 1:
-                tags.push(Tag.SOLO)
-                break
-            case 2:
-                tags.push(Tag.DUO)
-                break
-            case 3:
-                tags.push(Tag.TRIO)
-                break
-        }
-        if (activity.flawless) {
-            tags.push(Tag.FLAWLESS)
-        }
+    const tags: string[] = getAchievementTags(activity)
+    if (opts?.excludeTitle && versionLabel && isRiteOfTheNineVersion(activity.versionId)) {
+        tags.push(versionLabel)
+    }
+    const status = getStatusLabel(activity)
+    if (status === StatusLabel.CHECKPOINT || (status === StatusLabel.FULL && opts?.includeFresh)) {
+        tags.push(status)
     }
 
-    if (versionName === "Master") {
-        tags.push(Tag.MASTER)
-    } else if (activity.isContest) {
-        tags.push(Tag.CONTEST)
-    }
-
-    if (wishWall) {
-        tags.push("Wish Wall")
-    } else if (!activity.fresh && !activity.flawless) {
-        if (activity.completed && activity.playerCount <= 3) {
-            const checkpointName = ctx.getCheckpointName(activity.activityId, activity.versionId)
-            if (checkpointName) {
-                tags.push(checkpointName)
-            }
-        } else if (activity.playerCount > 3) {
-            tags.push(Tag.CHECKPOINT)
-        }
-    }
+    const checkpointName =
+        status === StatusLabel.CHECKPOINT ? ctx.getCheckpointName(activity.activityId) : null
 
     if (opts?.excludeTitle) {
-        return tags.length > 0 ? { title: "", versionLabel: null, tags } : null
+        return tags.length > 0 ? { title: "", versionLabel: null, tags, checkpointName } : null
     }
 
-    const baseTitle = isPantheon
-        ? opts?.pantheonTitleStyle === "full"
-            ? getPantheonDisplayName(activityName, versionName)
-            : versionName
-        : activityName
-
-    const versionLabel = getIntrinsicVersionLabel(
-        activity.versionId,
-        versionName,
-        activity.isContest
-    )
-    const showVersionLabel = versionLabel && !isPantheon ? versionLabel : null
-
-    return { title: baseTitle, versionLabel: showVersionLabel, tags }
+    return {
+        title: ctx.getActivityString(activity.activityId),
+        versionLabel,
+        tags,
+        checkpointName
+    }
 }
 
 export const formatActivityDisplayParts = ({
     title,
     versionLabel,
     tags
-}: ActivityDisplayParts): string => {
+}: Pick<ActivityDisplayParts, "title" | "versionLabel" | "tags">): string => {
     const titleText = [title, versionLabel].filter(Boolean).join(" ")
 
     if (!titleText) {

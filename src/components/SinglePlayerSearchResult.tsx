@@ -59,7 +59,7 @@ const Container = styled.div<{
     &:hover {
         background-color: color-mix(
             in srgb,
-            ${({ theme }) => theme.colors.highlight.orange},
+            ${({ theme }) => theme.colors.highlight.brand},
             #0000 40%
         );
     }

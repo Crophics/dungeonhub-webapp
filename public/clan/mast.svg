@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="768" viewBox="0 0 368 768">
+  <title>Clan banner mast</title>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="0.5" stop-color="#94a3b8"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect x="176" y="10" width="16" height="726" rx="4" fill="url(#metal)"/>
+  <path d="M184 736 L196 768 H172 Z" fill="#475569"/>
+  <rect x="6" y="14" width="356" height="14" rx="7" fill="url(#bar)"/>
+  <path d="M6 21 L0 12 V30 Z M362 21 L368 12 V30 Z" fill="#38bdf8"/>
+  <path d="M184 0 L194 12 L184 24 L174 12 Z" fill="#38bdf8"/>
+</svg>

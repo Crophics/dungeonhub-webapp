@@ -145,7 +145,7 @@ export function ClanComponent(props: { groupId: string; clan: GroupResponse | nu
                         {aggStats && (
                             <>
                                 <StatBox
-                                    label="WFR Score"
+                                    label="Contest Rating"
                                     primaryValue={formattedNumber(
                                         aggStats.weightedContestScore,
                                         locale,
@@ -193,7 +193,7 @@ export function ClanComponent(props: { groupId: string; clan: GroupResponse | nu
                                     rank={aggRanks?.sherpasRank}
                                 />
                                 <StatBox
-                                    label="Time in Raids"
+                                    label="Time in Dungeons"
                                     primaryValue={secondsToYDHMS(aggStats.timePlayedSeconds, 3)}
                                     secondaryValue={secondsToYDHMS(
                                         aggStats.averageTimePlayedSeconds,
@@ -278,11 +278,11 @@ export function ClanComponent(props: { groupId: string; clan: GroupResponse | nu
                                 }}>
                                 <option value="lastSeen">Last Seen</option>
                                 <option value="joinDate">Join Date</option>
-                                <option value="contestScore">WFR Score</option>
+                                <option value="contestScore">Contest Rating</option>
                                 <option value="freshClears">Full Clears</option>
                                 <option value="clears">Clears</option>
                                 <option value="sherpas">Sherpas</option>
-                                <option value="totalTimePlayedSeconds">In Raid Time</option>
+                                <option value="totalTimePlayedSeconds">In Dungeon Time</option>
                             </select>
                         </Flex>
                     </div>

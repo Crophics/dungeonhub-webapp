@@ -18,8 +18,7 @@ export const useAttributedRaidName = (
 ): string | null => {
     const parts = useActivityDisplayParts(tag, {
         includeFresh: opts?.includeFresh,
-        excludeTitle: opts?.excludeRaidName,
-        pantheonTitleStyle: "full"
+        excludeTitle: opts?.excludeRaidName
     })
 
     if (!parts) {

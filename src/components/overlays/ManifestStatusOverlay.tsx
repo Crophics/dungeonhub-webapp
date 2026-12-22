@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { useEffect, useState } from "react"
 import styled, { keyframes } from "styled-components"
 import { useTimeout } from "~/hooks/util/useTimeout"
@@ -89,18 +88,7 @@ export const ManifestStatusOverlay = (
                                         props.error.message
                                     )}
                                 </div>
-                                <div>
-                                    Please try refreshing the page. If that does not work, please
-                                    contact us at{" "}
-                                    <Link
-                                        href="https://discord.raidhub.io"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        style={{ color: "lightblue" }}>
-                                        discord.raidhub.io
-                                    </Link>
-                                    .
-                                </div>
+                                <div>Please try refreshing the page.</div>
                             </ErrorMesssage>
                         </OverlayContainer>
                     </StyledManifestStatusOverlay>
@@ -138,7 +126,7 @@ const SpinnerIcon = styled.div<{
     border-top: 4px solid
         color-mix(
             in srgb,
-            ${({ theme, $type }) => ($type === "bungie" ? theme.colors.icon.orange : "#3498db")},
+            ${({ theme, $type }) => ($type === "bungie" ? theme.colors.icon.brand : "#3498db")},
             #0000 10%
         );
     border-radius: 50%;

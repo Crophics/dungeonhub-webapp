@@ -13,7 +13,7 @@ export const PGCRTags = () => {
                     <Badge
                         key={tag}
                         variant="secondary"
-                        className="bg-raidhub/90 text-sm text-gray-200">
+                        className="bg-raidhub-strong/90 text-sm text-white">
                         {tag}
                         {placement && (
                             <span className="text text-foreground text-sm font-medium">{` #${placement}`}</span>

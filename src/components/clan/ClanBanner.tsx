@@ -4,8 +4,7 @@ import type { ClanBanner } from "bungie-net-core/models"
 import { useClanBanner } from "~/hooks/dexie"
 import { bungieClanBannerBannerLayerUrl } from "~/util/destiny"
 
-const mast =
-    "https://cdn.raidhub.io/cdn-cgi/imagedelivery/85AvSk7Z9-QdHfmk4t5dsw/3be0c292-1e86-4206-189a-ab6cd337d900/medium"
+const mast = "/clan/mast.svg"
 
 export const ClanBannerComponent = ({
     id,

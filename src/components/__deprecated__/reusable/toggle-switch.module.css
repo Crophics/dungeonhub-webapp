@@ -26,7 +26,7 @@
 }
 
 .checkbox:checked + label {
-    background: orange;
+    background: var(--raidhub);
 }
 
 .checkbox:checked + label:after {

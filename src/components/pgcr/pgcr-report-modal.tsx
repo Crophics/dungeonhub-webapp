@@ -84,7 +84,7 @@ export const ReportModal = ({ open, onOpenChange, reporterProfiles }: ReportModa
                         <DialogHeader>
                             <DialogTitle className="flex items-center gap-2">
                                 <AlertTriangle className="h-5 w-5 text-red-500" />
-                                Report Raid
+                                Report Run
                             </DialogTitle>
                             <DialogDescription>
                                 Submit a report for this raid to the RaidHub administrators if you

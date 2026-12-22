@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>DungeonHub splash placeholder</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1f2a"/>
+      <stop offset="0.55" stop-color="#11141b"/>
+      <stop offset="1" stop-color="#07080c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.55">
+      <stop offset="0" stop-color="#3b4255" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b4255" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stripes" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="48" height="48" fill="none"/>
+      <rect width="2" height="48" fill="#ffffff" fill-opacity="0.025"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <rect width="1920" height="1080" fill="url(#stripes)"/>
+  <path d="M760 820 V520 a200 200 0 0 1 400 0 V820" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="18"/>
+</svg>

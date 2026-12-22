@@ -11,19 +11,17 @@ export const useActivityDisplayParts = (
     opts?: {
         includeFresh?: boolean
         excludeTitle?: boolean
-        pantheonTitleStyle?: "boss" | "full"
     }
 ): ActivityDisplayParts | null => {
-    const { getActivityString, getVersionString, getCheckpointName, pantheonVersions } =
-        useRaidHubManifest()
-    const { includeFresh, excludeTitle, pantheonTitleStyle } = opts ?? {}
+    const { getActivityString, getVersionString, getCheckpointName } = useRaidHubManifest()
+    const { includeFresh, excludeTitle } = opts ?? {}
 
     return useMemo(
         () =>
             getActivityDisplayParts(
                 activity,
-                { getActivityString, getVersionString, getCheckpointName, pantheonVersions },
-                { includeFresh, excludeTitle, pantheonTitleStyle }
+                { getActivityString, getVersionString, getCheckpointName },
+                { includeFresh, excludeTitle }
             ),
         [
             activity,
@@ -31,9 +29,7 @@ export const useActivityDisplayParts = (
             getActivityString,
             getCheckpointName,
             getVersionString,
-            includeFresh,
-            pantheonTitleStyle,
-            pantheonVersions
+            includeFresh
         ]
     )
 }

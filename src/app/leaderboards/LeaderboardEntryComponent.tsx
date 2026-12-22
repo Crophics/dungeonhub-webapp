@@ -52,7 +52,7 @@ export const LeaderboardEntryComponent = ({
         () =>
             isTargetted
                 ? {
-                      border: "2px solid orange"
+                      border: "2px solid var(--raidhub)"
                   }
                 : undefined,
         [isTargetted]
@@ -87,7 +87,7 @@ export const LeaderboardEntryComponent = ({
                         <LeaderboardEntryPlayerComponent {...entry.player} />
                     ) : (
                         // team entry
-                        <div className="grid w-full gap-2 sm:grid-cols-3 2xl:grid-cols-6">
+                        <div className="grid w-full gap-2 sm:grid-cols-3">
                             {entry.team.map(player => (
                                 <LeaderboardEntryPlayerComponent key={player.id} {...player} />
                             ))}

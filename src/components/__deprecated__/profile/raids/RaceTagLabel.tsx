@@ -7,28 +7,18 @@ import styles from "./raids.module.css"
 /** @deprecated */
 const RaceTagLabel = ({
     rank,
-    isChallenge,
     isDayOne,
     isContest,
-    isWeekOne,
     instanceId,
     setActiveId
 }: {
     rank: number | null
     instanceId: string
-    isChallenge: boolean
     isDayOne: boolean
     isContest: boolean
-    isWeekOne: boolean
     setActiveId: (instanceId: string) => void
 }) => {
-    const label = useRaceLabel({
-        rank,
-        isChallenge,
-        isDayOne,
-        isContest,
-        isWeekOne
-    })
+    const label = useRaceLabel({ rank, isDayOne, isContest })
 
     const hoverAction = useCallback(() => {
         if (instanceId) setActiveId(instanceId)
@@ -49,24 +39,18 @@ const RaceTagLabel = ({
 
 const useRaceLabel = (props: {
     rank: number | null
-    isChallenge: boolean
     isDayOne: boolean
     isContest: boolean
-    isWeekOne: boolean
 }): string | null => {
     const tag = useMemo(() => {
-        if (props.isChallenge) {
-            return Tag.CHALLENGE
+        if (props.isContest) {
+            return Tag.CONTEST
         } else if (props.isDayOne) {
             return Tag.DAY_ONE
-        } else if (props.isContest) {
-            return Tag.CONTEST
-        } else if (props.isWeekOne) {
-            return Tag.WEEK_ONE
         } else {
             return null
         }
-    }, [props.isChallenge, props.isDayOne, props.isContest, props.isWeekOne])
+    }, [props.isDayOne, props.isContest])
 
     if (tag) {
         return `${tag}${props.rank ? ` #${props.rank}` : ""}`

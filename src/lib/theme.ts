@@ -14,7 +14,7 @@ export const theme: DefaultTheme = {
             white: "rgb(255, 255, 255)",
             lightGray: "rgb(164, 164, 164)",
             gray: "rgb(103, 103, 103)",
-            orange: "rgb(255, 100, 57)",
+            brand: "rgb(56, 189, 248)",
             success: "rgb(57, 195, 131)",
             error: "rgb(245, 103, 98)",
             twitch: "rgb(100, 65, 165)",
@@ -28,7 +28,7 @@ export const theme: DefaultTheme = {
             primary: "rgb(253, 253, 253)",
             secondary: "rgb(183, 183, 183)",
             tertiary: "rgb(105, 105, 105)",
-            orange: "rgb(255, 140, 57)"
+            brand: "rgb(56, 189, 248)"
         },
         border: {
             light: "rgb(255, 255, 255)",
@@ -39,14 +39,14 @@ export const theme: DefaultTheme = {
             light: "rgb(107, 107, 107)",
             medium: "rgb(51, 51, 51)",
             dark: "rgb(8, 8, 8)",
-            brandDim: "#FF832940",
+            brandDim: "#38BDF840",
             error: "#f3453f",
             info: "rgb(37, 150, 190)",
             warning: "rgb(253, 211, 52)"
         },
         brand: {
-            light: "rgb(255, 140, 57, 0.8)",
-            primary: "rgb(240, 128, 47, 1)"
+            light: "rgb(56, 189, 248, 0.8)",
+            primary: "rgb(14, 165, 233, 1)"
         },
         button: {
             green: "rgb(57, 195, 131)",
@@ -54,7 +54,7 @@ export const theme: DefaultTheme = {
             info: "rgb(37, 150, 190)"
         },
         highlight: {
-            orange: "rgb(255, 140, 57)"
+            brand: "rgb(56, 189, 248)"
         }
     }
 }
@@ -66,7 +66,7 @@ declare module "styled-components" {
                 white: string
                 lightGray: string
                 gray: string
-                orange: string
+                brand: string
                 success: string
                 error: string
                 twitch: string
@@ -80,7 +80,7 @@ declare module "styled-components" {
                 primary: string
                 secondary: string
                 tertiary: string
-                orange: string
+                brand: string
             }
             border: {
                 light: string
@@ -106,7 +106,7 @@ declare module "styled-components" {
                 info: string
             }
             highlight: {
-                orange: string
+                brand: string
             }
         }
     }

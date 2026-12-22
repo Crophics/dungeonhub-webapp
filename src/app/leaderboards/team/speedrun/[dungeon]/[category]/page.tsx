@@ -1,10 +1,10 @@
 import { type Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Leaderboard } from "~/app/leaderboards/Leaderboard"
+import { tryGetDungeonDefinition } from "~/app/leaderboards/util"
 import { baseMetadata } from "~/lib/metadata"
 import { SpeedrunVariables, type RTABoardCategory } from "~/lib/speedrun/speedrun-com-mappings"
 import { prefetchManifest } from "~/services/raidhub/prefetchRaidHubManifest"
-import { tryGetRaidDefinition } from "../../../../util"
 import { SpeedrunComBanner } from "./SpeedrunComBanner"
 import { SpeedrunComControls } from "./SpeedrunComControls"
 import { SpeedrunEntries } from "./SpeedrunEntries"
@@ -16,7 +16,7 @@ export const fetchCache = "default-no-store"
 
 type DynamicParams = {
     params: {
-        raid: string
+        dungeon: string
         category: RTABoardCategory | "all"
     }
     searchParams: Record<string, string>
@@ -27,19 +27,19 @@ export async function generateStaticParams() {
     if (!manifest) return []
 
     return Object.values(manifest.activityDefinitions)
-        .filter(d => d.isRaid)
+        .filter(d => d.isDungeon && SpeedrunVariables[d.path])
         .map(def => {
             const data = SpeedrunVariables[def.path]
             if (!data?.variable) {
                 return [
                     {
-                        raid: def.path,
+                        dungeon: def.path,
                         category: "all" as const
                     }
                 ]
             } else {
                 return Object.keys(data.variable.values).map(key => ({
-                    raid: def.path,
+                    dungeon: def.path,
                     category: key as RTABoardCategory
                 }))
             }
@@ -48,7 +48,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: DynamicParams): Promise<Metadata> {
     const manifest = await prefetchManifest()
-    const definition = tryGetRaidDefinition(params.raid, manifest)
+    const definition = tryGetDungeonDefinition(params.dungeon, manifest)
     if (!definition) {
         return {}
     }
@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: DynamicParams): Promise<Metad
 export default async function Page({ params }: DynamicParams) {
     const manifest = await prefetchManifest()
 
-    const raid = tryGetRaidDefinition(params.raid, manifest)
+    const raid = tryGetDungeonDefinition(params.dungeon, manifest)
     if (!raid) {
         notFound()
     }
@@ -107,7 +107,7 @@ export default async function Page({ params }: DynamicParams) {
             pageProps={{
                 entriesPerPage: 50,
                 layout: "team",
-                queryKey: ["speedrun.com", "leaderboard", params.raid, params.category]
+                queryKey: ["speedrun.com", "leaderboard", params.dungeon, params.category]
             }}
             external
             hasPages={false}
@@ -122,7 +122,7 @@ export default async function Page({ params }: DynamicParams) {
                 <SpeedrunEntries
                     raidPath={raid.path}
                     category={category}
-                    queryKey={["speedrun.com", "leaderboard", params.raid, params.category]}
+                    queryKey={["speedrun.com", "leaderboard", params.dungeon, params.category]}
                 />
             }
         />

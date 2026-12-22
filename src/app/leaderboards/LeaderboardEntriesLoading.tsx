@@ -2,6 +2,7 @@
 
 import { usePageProps } from "~/components/PageWrapper"
 import { usePage } from "~/hooks/util/usePage"
+import { FIRETEAM_SIZE } from "~/lib/activity/fireteam"
 import { type RaidHubLeaderboardURL } from "~/services/raidhub/types"
 import { type PageProps } from "./Leaderboard"
 import { LeaderboardEntries } from "./LeaderboardEntries"
@@ -28,7 +29,7 @@ export const LeaderboardEntriesLoading = () => {
                       }
                     : {
                           type: "team",
-                          team: Array.from({ length: 6 }, (_, idx) => ({
+                          team: Array.from({ length: FIRETEAM_SIZE }, (_, idx) => ({
                               id: String(idx),
                               displayName: "Loading..."
                           }))

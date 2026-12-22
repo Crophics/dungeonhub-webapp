@@ -31,9 +31,10 @@ const RaidTagLabel = ({
 
     const { handleHover, handleLeave } = useDebouncedHover({ action: hoverAction, debounce: 750 })
 
+    // Full is a neutral activity-row label, not a profile tag (D2).
     const label = useAttributedRaidName(tagProps, {
         excludeRaidName: true,
-        includeFresh: true
+        includeFresh: false
     })
 
     function InnerTag() {

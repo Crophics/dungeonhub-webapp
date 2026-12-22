@@ -4,7 +4,6 @@ import NextTopLoader from "nextjs-toploader"
 import { type ReactNode } from "react"
 import { GlobalHotkeys } from "~/components/navigation/GlobalHotkeys"
 import { DestinyServiceStatusBanner } from "~/components/overlays/DestinyServiceStatusBanner"
-import { DonationBanner } from "~/components/overlays/DonationBanner"
 import { RaidHubStatusBanner } from "~/components/overlays/RaidHubStatusBanner"
 import { ClientComponentManager } from "~/components/providers/ClientComponentManager"
 import { LocaleManager } from "~/components/providers/LocaleManager"
@@ -41,8 +40,6 @@ export default async function RootLayout(params: { children: ReactNode }) {
             className="dark min-w-75 overflow-y-auto [overscroll-behavior-y:contain]"
             suppressHydrationWarning>
             <head>
-                <meta name="discord:site" content="https://discord.raidhub.io" />
-
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link
                     href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
@@ -64,11 +61,10 @@ export default async function RootLayout(params: { children: ReactNode }) {
                                                             showSpinner={false}
                                                             speed={700}
                                                             height={3}
-                                                            color={"orange"}
+                                                            color={"#38bdf8"}
                                                         />
                                                         <HeaderContent />
                                                     </Header>
-                                                    <DonationBanner />
                                                     {/* <BungieFoundationBanner /> */}
                                                     <DestinyServiceStatusBanner />
                                                     <RaidHubStatusBanner />

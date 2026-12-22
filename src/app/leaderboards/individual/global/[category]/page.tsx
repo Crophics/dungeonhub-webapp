@@ -1,7 +1,8 @@
 import { type Metadata } from "next"
+import Image from "next/image"
 import { notFound } from "next/navigation"
-import { CloudflareStaticImage } from "~/components/CloudflareImage"
 import { baseMetadata } from "~/lib/metadata"
+import { SPLASH_PLACEHOLDER_URL } from "~/lib/splash"
 import { type PathParamsForLeaderboardURL } from "~/services/raidhub/types"
 import { Leaderboard } from "../../../Leaderboard"
 import { LeaderboardSSR } from "../../../LeaderboardSSR"
@@ -20,8 +21,8 @@ const GLOBAL_CATEGORY_TITLES = {
     "full-clears": "Full Clears",
     sherpas: "Sherpas",
     speedrun: "Speedrun",
-    "world-first-rankings": "World First Rating",
-    "in-raid-time": "In Raid Time"
+    "world-first-rankings": "Contest Rating",
+    "in-dungeon-time": "In Dungeon Time"
 } as const satisfies Record<CategoryParam, string>
 
 const tryGetCategoryTitle = (category: string) =>
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: DynamicParams): Promise<Metad
         return {}
     }
     const title = `${categoryName} Leaderboards`
-    const description = `View the Destiny 2 raid ${categoryName.toLowerCase()} leaderboard`
+    const description = `View the Destiny 2 dungeon ${categoryName.toLowerCase()} leaderboard`
 
     return {
         title: title,
@@ -80,9 +81,11 @@ export default async function Page({ params, searchParams }: DynamicParams) {
             external={false}
             heading={
                 <Splash title={categoryName} tertiaryTitle="Global Leaderboards">
-                    <CloudflareStaticImage
-                        cloudflareId="raidhubCitySplash"
-                        className="z-[-1]"
+                    <Image
+                        src={SPLASH_PLACEHOLDER_URL}
+                        alt=""
+                        unoptimized
+                        className="z-[-1] object-cover"
                         fill
                     />
                 </Splash>

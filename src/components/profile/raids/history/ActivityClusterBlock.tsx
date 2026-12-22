@@ -52,11 +52,7 @@ export const ActivityClusterBlock = ({
             completed: false
         },
 
-        {
-            includeFresh: false,
-
-            pantheonTitleStyle: "boss"
-        }
+        { includeFresh: false }
     )
 
     if (!leadActivity) {

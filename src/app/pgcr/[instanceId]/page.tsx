@@ -66,7 +66,6 @@ export async function generateMetadata({ params }: PGCRPageProps): Promise<Metad
             description: description
         },
         twitter: {
-            ...baseMetadata.twitter,
             card: "summary_large_image"
         },
         robots: {

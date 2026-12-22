@@ -18,11 +18,11 @@ const DotColors = [
     {
         title: "White Outline",
         className: "text-white border border-gray-400 rounded-full",
-        description: "Master, Prestige, or 3+ feats"
+        description: "Master or 3+ feats"
     },
     { title: "Star ⭐", className: "text-white-500", description: "Lowman" },
     { title: "Spinning Star ⭐", className: "text-white-400", description: "Solo" },
-    { title: "Skull 💀", className: "text-white-400", description: "Contest" }
+    { title: "Skull 💀", className: "text-white-400", description: "Contest or Day One" }
 ]
 
 export const faqs: FAQ[] = [
@@ -40,7 +40,7 @@ export const faqs: FAQ[] = [
         )
     },
     {
-        question: "What is WFR?",
+        question: "What is the Contest Rating?",
         answer: <WFRAnswer />
     },
     {
@@ -55,9 +55,9 @@ export const faqs: FAQ[] = [
                 </Link>{" "}
                 and toggle the{" "}
                 <i className="font-semibold">Show my Destiny game Activity feed on Bungie.net</i>{" "}
-                option to off. Within a few hours, when your profile is next crawled by RaidHub's
+                option to off. Within a few hours, when your profile is next crawled by DungeonHub's
                 backend, your privacy will be updated. Note that this will not hide your profile
-                from other players, but it will prevent RaidHub from displaying your activity
+                from other players, but it will prevent DungeonHub from displaying your activity
                 history and stats. It will also remove you from any individual leaderboards, and
                 when logged in, your stats will appear as "unranked" on your profile.
             </p>
@@ -69,8 +69,8 @@ export const faqs: FAQ[] = [
             <div className="space-y-4">
                 <p>
                     The leaderboard tiers are based on your position in relation to all players in
-                    RaidHub's database. Each tier is broken into 5 even sized segments, I through V.
-                    I is the best, while V is the lowest. The tiers are as follows:
+                    DungeonHub's database. Each tier is broken into 5 even sized segments, I through
+                    V. I is the best, while V is the lowest. The tiers are as follows:
                 </p>
                 <ul className="list-disc pl-5">
                     <li>
@@ -105,13 +105,13 @@ export const faqs: FAQ[] = [
         )
     },
     {
-        question: "Why are my fresh clears different than on raid.report?",
+        question: "Why are my full clears different than on dungeon.report?",
         answer: (
             <p>
-                During Beyond Light, the Bungie API was broken and did return information to
-                determine if a raid was a fresh clear or not. As such, we deferred to marking all
-                raids as checkpoint clears by default. Raid.report went the opposite route and
-                marked all raids as fresh clears by default.
+                Before Haunted (May 2022), the Bungie API did not reliably report whether a dungeon
+                run started from the beginning. DungeonHub does not guess: those runs are stored as
+                unknown, so they never count as full clears and never show a Checkpoint or Full
+                label. Other sites may mark the same runs as fresh by default.
             </p>
         )
     },
@@ -119,8 +119,8 @@ export const faqs: FAQ[] = [
         question: "What are the Diamonds on my lowman tags?",
         answer: (
             <p>
-                Tags marked with diamonds represent the highest achievable variant of a lowman based
-                onthe raid version, flawless status, and fresh vs. checkpoint.
+                Tags marked with diamonds are Solo Flawless clears, the highest achievable lowman in
+                any dungeon.
             </p>
         )
     },
@@ -128,38 +128,14 @@ export const faqs: FAQ[] = [
         question: "What does RIIS stand for?",
         answer: (
             <p>
-                <strong>RIIS</strong> stands for <em>RaidHub Individual Impact Score</em>. It is
-                calculated by a formula which takes into account various factors such as your K+A/D
-                and time spent in the raid. Players on a PGCR page are sorted by their RIIS
+                <strong>RIIS</strong> stands for <em>Individual Impact Score</em>. It is calculated
+                by a formula which takes into account various factors such as your K+A/D and time
+                spent in the dungeon. Players on a PGCR page are sorted by their RIIS
             </p>
         )
     },
     {
         question: "Why is my clears rank not updating?",
         answer: <LeaderboardUpdateAnswer />
-    },
-    {
-        question: "I have a bug report or feature request, where do I go?",
-        answer: (
-            <p>
-                You can submit bug reports and feature requests in our{" "}
-                <Link href="https://discord.raidhub.io" className="text-blue-300 hover:underline">
-                    Discord server
-                </Link>
-                . We have channels set up for both bug reports and feature requests. Alternatively,
-                you can submit an issue directly on our{" "}
-                <Link
-                    href="https://github.com/Raid-Hub/Web-App/issues"
-                    className="text-blue-300 hover:underline">
-                    GitHub issues page
-                </Link>
-                . If you are a developer yourself, you can also contribute to the project on GitHub,
-                it is mostly open source and we welcome contributions from the community.
-            </p>
-        )
-    },
-    {
-        question: "Is there ever going to be a Dungeon version of the site?",
-        answer: <p>There are no current plans to build a Dungeon version of the site.</p>
     }
 ]

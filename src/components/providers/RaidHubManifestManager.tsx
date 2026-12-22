@@ -2,12 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query"
 import { createContext, useContext, useMemo, type ReactNode } from "react"
-import {
-    findPantheonVersionByPath as findPantheonVersionByPathInManifest,
-    getActivePantheonIds,
-    getPantheonCheckpointName,
-    isPantheonVersionSunset as isPantheonVersionSunsetInManifest
-} from "~/lib/manifest/pantheon"
+import { isRiteOfTheNineVersion } from "~/lib/activity/versions"
 import { getRaidHubApi } from "~/services/raidhub/common"
 import type {
     ImageContentData,
@@ -18,28 +13,23 @@ import type {
 
 type ManifestContextData = RaidHubManifestResponse & {
     listedVerions: readonly number[]
-    activeRaids: readonly number[]
-    activePantheonIds: readonly number[]
-    pantheonVersions: readonly number[]
-    activePantheonVersions: readonly number[]
-    pantheonSunsetVersions: readonly number[]
+    activeDungeons: readonly number[]
+    /** Master: ranks above Standard on profile tags. Rite of the Nine tiers are shown separately. */
     elevatedDifficulties: readonly number[]
+    isRiteOfTheNineVersion(versionId: number): boolean
     milestoneHashes: Map<number, RaidHubActivityDefinition>
     getVersionString(versionId: number): string
     getActivityString(activityId: number): string
     getUrlPathForActivity(activityId: number): string | null
     getUrlPathForVersion(versionId: number): string | null
-    getActivePantheonActivityId(): number | null
-    isPantheonVersionSunset(versionId: number): boolean
     getDefinitionFromHash(hash: string | number): {
         activity: RaidHubActivityDefinition
         version: RaidHubVersionDefinition
     } | null
     getVersionsForActivity(activityId: number): readonly RaidHubVersionDefinition[]
-    findPantheonVersionByPath(versionPath: string): RaidHubVersionDefinition | null
     getActivityDefinition(activityId: number): RaidHubActivityDefinition | null
     isChallengeMode(versionId: number): boolean
-    getCheckpointName(activityId: number, versionId?: number): string | null
+    getCheckpointName(activityId: number): string | null
     getImageVariantsForActivity(activityId: number | string): readonly ImageContentData[]
     getImageVariantsForVersion(versionId: number | string): readonly ImageContentData[]
 }
@@ -59,20 +49,17 @@ export function RaidHubManifestManager(props: {
     })
 
     const value = useMemo((): ManifestContextData => {
-        const activePantheonIds = getActivePantheonIds(data)
-        const activePantheonVersions = data.pantheonVersionIds ?? []
-        const pantheonSunsetVersions = data.pantheonSunsetVersionIds ?? []
-        const pantheonVersions = [...activePantheonVersions, ...pantheonSunsetVersions]
-
         return {
             ...data,
             listedVerions: Object.keys(data.versionDefinitions).map(Number),
-            activeRaids: data.listedRaidIds.filter(id => !data.sunsetRaidIds.includes(id)),
-            activePantheonIds,
-            pantheonVersions,
-            activePantheonVersions,
-            pantheonSunsetVersions,
-            elevatedDifficulties: [3, 4],
+            activeDungeons: data.listedDungeonIds.filter(id => !data.sunsetDungeonIds.includes(id)),
+            elevatedDifficulties: [data.masterVersionId],
+            isRiteOfTheNineVersion(versionId) {
+                return (
+                    data.riteOfTheNineVersionIds?.includes(versionId) ??
+                    isRiteOfTheNineVersion(versionId)
+                )
+            },
             milestoneHashes: new Map(
                 Object.entries(data.activityDefinitions)
                     .filter(([, value]) => !!value.milestoneHash)
@@ -90,12 +77,6 @@ export function RaidHubManifestManager(props: {
             getUrlPathForVersion(activityId) {
                 return data.versionDefinitions[activityId]?.path ?? null
             },
-            getActivePantheonActivityId() {
-                return activePantheonIds[0] ?? null
-            },
-            isPantheonVersionSunset(versionId) {
-                return isPantheonVersionSunsetInManifest(data, versionId)
-            },
             getDefinitionFromHash(hash) {
                 const obj = data.hashes[hash]
                 if (!obj) return null
@@ -110,26 +91,13 @@ export function RaidHubManifestManager(props: {
                     v => data.versionDefinitions[v]
                 )
             },
-            findPantheonVersionByPath(versionPath) {
-                return findPantheonVersionByPathInManifest(data, versionPath)
-            },
             getActivityDefinition(activityId) {
                 return data.activityDefinitions[activityId] ?? null
             },
             isChallengeMode(versionId) {
                 return data.versionDefinitions[versionId]?.isChallengeMode ?? false
             },
-            getCheckpointName(activityId, versionId) {
-                if (versionId != null) {
-                    const versionCheckpointName = data.versionCheckpointNames?.[versionId]
-                    if (versionCheckpointName) {
-                        return versionCheckpointName
-                    }
-                    if (pantheonVersions.includes(versionId)) {
-                        const versionName = data.versionDefinitions[versionId]?.name
-                        return versionName ? getPantheonCheckpointName(versionName) : null
-                    }
-                }
+            getCheckpointName(activityId) {
                 return data.checkpointNames?.[activityId] ?? null
             },
             getImageVariantsForActivity(activityId) {
@@ -149,7 +117,7 @@ export function RaidHubManifestManager(props: {
 export function useRaidHubManifest() {
     const manifest = useContext(ManifestContext)
     if (manifest === undefined)
-        throw new Error("Cannot use RaidHub manifest context outside of the provider")
+        throw new Error("Cannot use the DungeonHub manifest context outside of the provider")
 
     return manifest
 }

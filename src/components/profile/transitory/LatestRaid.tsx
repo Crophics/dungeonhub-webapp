@@ -8,8 +8,8 @@ import { usePageProps } from "~/components/PageWrapper"
 import Checkmark from "~/components/icons/Checkmark"
 import Xmark from "~/components/icons/Xmark"
 import { useLocale } from "~/components/providers/LocaleManager"
-import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManager"
 import { useActivityDisplayParts } from "~/hooks/useActivityDisplayParts"
+import { FIRETEAM_SIZE } from "~/lib/activity/fireteam"
 import type { ProfileProps } from "~/lib/profile/types"
 import { cn } from "~/lib/tw"
 import { useRaidHubActivtiesFirstPage, useRaidHubInstance } from "~/services/raidhub/hooks"
@@ -47,20 +47,19 @@ const LatestRaidCard = ({
     instanceId: string
 }) => {
     const { locale } = useLocale()
-    const { pantheonVersions } = useRaidHubManifest()
     const { data: latestActivity } = useRaidHubInstance(instanceId, {
         suspense: true
     })
 
     const { playersToDisplay, hiddenPlayers } = useMemo(() => {
         if (!latestActivity) return { playersToDisplay: null, hiddenPlayers: 0 }
-        if (latestActivity.playerCount <= 12) {
-            return { playersToDisplay: latestActivity.players, hiddenPlayers: 0 }
-        } else {
-            return {
-                playersToDisplay: latestActivity.players.slice(0, 6),
-                hiddenPlayers: latestActivity.playerCount - 6
-            }
+        // One fireteam of slots; players who completed come first, the rest are summarised as "+N".
+        const ordered = latestActivity.players.toSorted(
+            (a, b) => Number(b.completed) - Number(a.completed)
+        )
+        return {
+            playersToDisplay: ordered.slice(0, FIRETEAM_SIZE),
+            hiddenPlayers: Math.max(0, latestActivity.playerCount - FIRETEAM_SIZE)
         }
     }, [latestActivity])
 
@@ -74,17 +73,13 @@ const LatestRaidCard = ({
             isContest: false,
             completed: false
         },
-        {
-            includeFresh: false,
-            pantheonTitleStyle: "boss"
-        }
+        { includeFresh: false }
     )
 
     if (!latestActivity) {
         return null
     }
 
-    const isPantheon = pantheonVersions.includes(latestActivity.versionId)
     const activityName = latestActivity.metadata.activityName
     const profilePlayer = latestActivity.players.find(
         p => p.playerInfo.membershipId === destinyMembershipId
@@ -92,7 +87,7 @@ const LatestRaidCard = ({
     const profileCompleted = profilePlayer?.completed ?? false
 
     return (
-        <Latest $playerCount={latestActivity.playerCount ?? 6}>
+        <Latest $playerCount={Math.min(latestActivity.playerCount, FIRETEAM_SIZE)}>
             <Link href={`/pgcr/${latestActivity.instanceId}`} className="block h-full text-inherit">
                 <Card className="border-border/60 bg-card/65 hover:border-border/80 h-full flex-col gap-0 overflow-hidden rounded-lg py-0 shadow-sm transition-colors">
                     <div className="relative h-24 shrink-0 overflow-hidden sm:h-28">
@@ -101,7 +96,7 @@ const LatestRaidCard = ({
                             versionId={latestActivity.versionId}
                             fill
                             priority
-                            alt="raid background image"
+                            alt="dungeon background image"
                             className="object-cover object-[center_30%] brightness-[0.8]"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15 backdrop-blur-[2px]" />
@@ -125,11 +120,6 @@ const LatestRaidCard = ({
                         </div>
 
                         <div className="absolute right-3 bottom-2.5 left-3 z-10 min-w-0">
-                            {isPantheon && (
-                                <span className="mb-0.5 block truncate text-sm tracking-wide text-white/50">
-                                    {activityName}
-                                </span>
-                            )}
                             <div className="flex min-w-0 flex-wrap items-center gap-2">
                                 <h3 className="truncate text-lg font-bold text-white/95 drop-shadow-md sm:text-xl">
                                     {display?.title ?? activityName}
@@ -146,11 +136,19 @@ const LatestRaidCard = ({
                     </div>
 
                     <CardContent className="px-3 py-2.5">
-                        <div className="text-muted-foreground flex items-center gap-1.5 text-base sm:text-lg">
+                        <div className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-base sm:text-lg">
                             <Clock className="size-4 shrink-0" aria-hidden />
                             <span className="tabular-nums">
                                 {secondsToHMS(latestActivity.duration, false)}
                             </span>
+                            {display?.tags.map(tag => (
+                                <Badge
+                                    key={tag}
+                                    variant="outline"
+                                    className="border-border/50 bg-background/30 h-6 px-1.5 py-0 text-xs font-medium">
+                                    {tag}
+                                </Badge>
+                            ))}
                         </div>
 
                         {playersToDisplay && playersToDisplay.length > 0 && (

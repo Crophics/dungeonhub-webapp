@@ -1,17 +1,17 @@
+/** The only achievement tags DungeonHub awards (CLAUDE.md, D2). */
 export enum Tag {
-    CHECKPOINT = "Checkpoint",
+    SOLO_FLAWLESS = "Solo Flawless",
     SOLO = "Solo",
+    DUO_FLAWLESS = "Duo Flawless",
     DUO = "Duo",
-    TRIO = "Trio",
-    CHALLENGE = "Challenge",
-    DAY_ONE = "Day One",
-    CONTEST = "Contest",
-    WEEK_ONE = "Week One",
-    MASTER = "Master",
-    PRESTIGE = "Prestige",
     FLAWLESS = "Flawless",
-    ABILITIES_ONLY = "Abilities Only",
-    FRESH = "Full",
-    GUIDEDGAMES = "Guided Games",
-    ALL_FEATS = "Max Feats"
+    MASTER = "Master",
+    CONTEST = "Contest",
+    DAY_ONE = "Day One"
+}
+
+/** Neutral run-status labels shown on activity rows. They are never achievement tags (D2). */
+export enum StatusLabel {
+    CHECKPOINT = "Checkpoint",
+    FULL = "Full"
 }

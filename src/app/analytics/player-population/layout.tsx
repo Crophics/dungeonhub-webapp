@@ -6,7 +6,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 }
 
 const title = "Player Population"
-const description = "View the population of players in Destiny 2 raids over time"
+const description = "View the population of players in Destiny 2 dungeons over time"
 
 export const metadata = {
     title,

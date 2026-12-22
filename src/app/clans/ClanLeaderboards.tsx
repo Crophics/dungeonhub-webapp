@@ -61,7 +61,7 @@ export const ClanLeaderboards = () => {
                     <ReloadArrow
                         sx={25}
                         color="white"
-                        hoverColor="orange"
+                        hoverColor="brand"
                         pointer
                         onClick={() =>
                             queryClient.refetchQueries([
@@ -76,7 +76,7 @@ export const ClanLeaderboards = () => {
                     <PreviousArrowSkip
                         sx={20}
                         color={!isFirstPage ? "white" : "gray"}
-                        hoverColor="orange"
+                        hoverColor="brand"
                         pointer
                         aria-disabled={isFirstPage}
                         onClick={!isFirstPage ? () => setPage(1) : undefined}
@@ -84,7 +84,7 @@ export const ClanLeaderboards = () => {
                     <PreviousArrow
                         sx={20}
                         color={canGoBack ? "white" : "gray"}
-                        hoverColor="orange"
+                        hoverColor="brand"
                         pointer
                         aria-disabled={!canGoBack}
                         onClick={
@@ -94,7 +94,7 @@ export const ClanLeaderboards = () => {
                     <NextArrow
                         sx={20}
                         color="white"
-                        hoverColor="orange"
+                        hoverColor="brand"
                         pointer
                         onClick={() => setPage(page => page + 1)}
                     />
@@ -126,14 +126,11 @@ export const ClanLeaderboards = () => {
                             <TH
                                 {...registerHeading(
                                     "weighted_contest_score",
-                                    "Weighted World First Score"
+                                    "Weighted Contest Score"
                                 )}
                             />
                             <TH
-                                {...registerHeading(
-                                    "total_contest_score",
-                                    "Total World First Score"
-                                )}
+                                {...registerHeading("total_contest_score", "Total Contest Score")}
                             />
                             <TH {...registerHeading("fresh_clears", "Full Clears")} />
                             <TH {...registerHeading("average_fresh_clears", "Avg Full Clears")} />
@@ -141,11 +138,11 @@ export const ClanLeaderboards = () => {
                             <TH {...registerHeading("average_clears", "Avg Clears")} />
                             <TH {...registerHeading("sherpas")} />
                             <TH {...registerHeading("average_sherpas", "Avg Sherpas")} />
-                            <TH {...registerHeading("time_played_seconds", "In Raid Time")} />
+                            <TH {...registerHeading("time_played_seconds", "In Dungeon Time")} />
                             <TH
                                 {...registerHeading(
                                     "average_time_played_seconds",
-                                    "Avg In Raid Time"
+                                    "Avg In Dungeon Time"
                                 )}
                             />
                         </tr>
@@ -310,7 +307,7 @@ const ClanHeaderTH = styled.th<{
     transition: background-color 0.1s;
 
     &:hover {
-        background-color: #fa8b14;
+        background-color: #2563eb;
     }
 
     position: relative;

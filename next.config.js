@@ -29,13 +29,8 @@ const nextConfig = {
         SENTRY_RELEASE: process.env.SENTRY_RELEASE
     },
     images: {
-        remotePatterns: [
-            /** Only optimize images from our cdn */
-            {
-                protocol: "https",
-                hostname: "cdn.raidhub.io"
-            }
-        ]
+        // Splash art and icons use custom loaders (CDN URLs pass straight through), so nothing remote is optimized.
+        remotePatterns: []
     },
     redirects: async () => {
         return [

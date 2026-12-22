@@ -2,11 +2,11 @@ import { type Metadata } from "next"
 import { baseUrl } from "~/lib/server/utils"
 
 const title: Metadata["title"] = {
-    absolute: "RaidHub",
-    template: "%s | RaidHub"
+    absolute: "DungeonHub",
+    template: "%s | DungeonHub"
 }
 const description: Metadata["description"] =
-    "RaidHub is the fastest Destiny 2 raid analytics site. View dozens of leaderboards, millions of profiles, and millions of raid completions."
+    "DungeonHub is a Destiny 2 dungeon analytics site. View lowman tags, Contest and Day One races, speedrun and full-clear leaderboards, and every dungeon completion."
 
 export const baseMetadata = {
     title: title,
@@ -18,16 +18,21 @@ export const baseMetadata = {
         follow: true,
         index: true
     },
-    keywords: ["destiny 2", "raidhub", "raid hub", "raid", "leaderboards", "statistics"],
+    keywords: [
+        "destiny 2",
+        "dungeonhub",
+        "dungeon hub",
+        "dungeon",
+        "lowman",
+        "leaderboards",
+        "statistics"
+    ],
     metadataBase: new URL(baseUrl),
     openGraph: {
         title: title,
         description: description,
-        siteName: "RaidHub",
-        images: ["/logo.png"] as string[] | undefined,
+        siteName: "DungeonHub",
+        images: ["/og-default.png"] as string[] | undefined,
         type: "website"
-    },
-    twitter: {
-        site: "@raidhubio"
     }
 }

@@ -1,3 +1,5 @@
+import { SPLASH_PLACEHOLDER_URL } from "~/lib/splash"
+
 /* eslint-disable @typescript-eslint/prefer-nullish-coalescing */
 import { type DestinyInventoryItemDefinition } from "bungie-net-core/models"
 
@@ -40,5 +42,5 @@ export function bungieClanBannerBannerLayerUrl(path: string | undefined) {
 }
 
 export function bungiePgcrImageUrl(path: string | undefined) {
-    return path ? baseBungieUrl + path : "https://cdn.raidhub.io/content/orbit/medium.jpg"
+    return path ? baseBungieUrl + path : SPLASH_PLACEHOLDER_URL
 }

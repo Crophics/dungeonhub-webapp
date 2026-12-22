@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useMemo } from "react"
 import styled from "styled-components"
 import { Container } from "~/components/__deprecated__/layout/Container"
@@ -194,7 +193,7 @@ const RaidHubAtlasBannerInner = (state: AtlasState) => {
         case "paused":
             return (
                 <StyledRaidHubStatsBanner $alertLevel="warn">
-                    {`RaidHub activity crawling is currently paused. Latest activity crawled at: `}
+                    {`DungeonHub activity crawling is currently paused. Latest activity crawled at: `}
                     <b>
                         {state.lastCompletedDate.toLocaleString(locale, {
                             timeZoneName: "short"
@@ -205,7 +204,7 @@ const RaidHubAtlasBannerInner = (state: AtlasState) => {
         case "warn":
             return (
                 <StyledRaidHubStatsBanner $alertLevel="warn">
-                    {`Warning: RaidHub activity crawling has fallen behind. Activites are currently delayed by `}
+                    {`Warning: DungeonHub activity crawling has fallen behind. Activites are currently delayed by `}
                     <b>{secondsToString(state.lagSeconds)}</b>
                     {`. `}
                     {state.estimatedCatchupDate &&
@@ -241,16 +240,7 @@ const RaidHubAtlasBannerInner = (state: AtlasState) => {
         case "error":
             return (
                 <StyledRaidHubStatsBanner $alertLevel="error">
-                    {`An error occurred while checking RaidHub's status: ${state.reason}. Activity crawling may be paused. Please let us know in our `}
-                    <Link
-                        href="https://discord.raidhub.io"
-                        style={{
-                            color: "unset",
-                            textDecoration: "underline"
-                        }}>
-                        Discord server
-                    </Link>
-                    {` if you continue to experience issues.`}
+                    {`An error occurred while checking DungeonHub's status: ${state.reason}. Activity crawling may be paused.`}
                 </StyledRaidHubStatsBanner>
             )
     }

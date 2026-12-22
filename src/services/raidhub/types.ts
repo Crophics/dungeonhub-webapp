@@ -57,19 +57,13 @@ export type RaidHubLeaderboardData = Component<"LeaderboardIndividualGlobalRespo
 export type RaidHubLeaderboardURL = RaidHubGetPath &
     (
         | "/leaderboard/individual/global/{category}"
-        | "/leaderboard/individual/pantheon/{version}/{category}"
-        | "/leaderboard/individual/raid/{raid}/{category}"
-        | "/leaderboard/team/contest/{raid}"
-        | "/leaderboard/team/custom/pantheon-community-race"
+        | "/leaderboard/individual/dungeon/{dungeon}/{category}"
+        | "/leaderboard/team/contest/{dungeon}"
         | "/leaderboard/team/first/{activity}/{version}"
     )
 
 export type PathParamsForLeaderboardURL<T extends RaidHubLeaderboardURL> =
-    T extends "/leaderboard/team/custom/pantheon-community-race"
-        ? null
-        : paths[T]["get"]["parameters"] extends { path: infer P }
-          ? P
-          : never
+    paths[T]["get"]["parameters"] extends { path: infer P } ? P : never
 export type ResponseForLeaderboardURL<T extends RaidHubLeaderboardURL> =
     paths[T]["get"]["responses"][200]["content"]["application/json"]
 

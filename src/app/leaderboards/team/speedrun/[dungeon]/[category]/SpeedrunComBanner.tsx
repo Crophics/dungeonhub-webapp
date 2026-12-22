@@ -1,9 +1,9 @@
 "use client"
 
+import { Splash } from "~/app/leaderboards/LeaderboardSplashComponents"
 import { CloudflareActivitySplash } from "~/components/CloudflareImage"
 import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManager"
 import { SpeedrunVariables, type RTABoardCategory } from "~/lib/speedrun/speedrun-com-mappings"
-import { Splash } from "../../../../LeaderboardSplashComponents"
 
 export const SpeedrunComBanner = (props: {
     raidId: number

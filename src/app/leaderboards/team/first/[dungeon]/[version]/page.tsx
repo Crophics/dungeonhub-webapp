@@ -1,13 +1,12 @@
 import { type Metadata } from "next"
 import { notFound } from "next/navigation"
+import { Leaderboard } from "~/app/leaderboards/Leaderboard"
 import { LeaderboardSSR } from "~/app/leaderboards/LeaderboardSSR"
+import { Splash } from "~/app/leaderboards/LeaderboardSplashComponents"
 import { CloudflareActivitySplash } from "~/components/CloudflareImage"
-import { findPantheonVersionByPath } from "~/lib/manifest/pantheon"
 import { baseMetadata } from "~/lib/metadata"
 import { prefetchManifest } from "~/services/raidhub/prefetchRaidHubManifest"
 import { type RaidHubManifestResponse } from "~/services/raidhub/types"
-import { Leaderboard } from "../../../../Leaderboard"
-import { Splash } from "../../../../LeaderboardSplashComponents"
 
 export const dynamicParams = true
 export const revalidate = 900
@@ -16,43 +15,25 @@ export const fetchCache = "default-no-store"
 
 type DynamicParams = {
     params: {
-        raid: string
+        dungeon: string
         version: string
     }
     searchParams: Record<string, string>
 }
 
 const tryGetDefinitions = (params: DynamicParams["params"], manifest: RaidHubManifestResponse) => {
-    if (params.raid === "pantheon") {
-        const version = findPantheonVersionByPath(manifest, params.version)
-        if (!version?.associatedActivityId) {
-            return null
-        }
-
-        const activity = manifest.activityDefinitions[version.associatedActivityId] ?? null
-        if (!activity) {
-            return null
-        }
-
-        return { version, activity, isPantheon: true as const }
-    }
-
     const version = Object.values(manifest.versionDefinitions).find(
         def => def.path === params.version
     )
     const activity = Object.values(manifest.activityDefinitions).find(
-        def => def.path === params.raid
+        def => def.isDungeon && def.path === params.dungeon
     )
 
     if (!version || !activity) {
         return null
     }
 
-    return {
-        version,
-        activity,
-        isPantheon: false as const
-    }
+    return { version, activity }
 }
 
 const getDefinitions = (params: DynamicParams["params"], manifest: RaidHubManifestResponse) => {
@@ -66,14 +47,10 @@ export async function generateMetadata({ params }: DynamicParams): Promise<Metad
         return {}
     }
 
-    const { version, activity, isPantheon } = definitions
+    const { version, activity } = definitions
 
-    const title = isPantheon
-        ? `${activity.name}: ${version.name} First Completions Leaderboard`
-        : `${version.name} ${activity.name} First Completions Leaderboard`
-    const description = isPantheon
-        ? `View the first completions for ${version.name} in ${activity.name}`
-        : `View the first completions for ${version.name} ${activity.name}`
+    const title = `${version.name} ${activity.name} First Completions Leaderboard`
+    const description = `View the first completions for ${version.name} ${activity.name}`
 
     return {
         title: title,
@@ -81,7 +58,7 @@ export async function generateMetadata({ params }: DynamicParams): Promise<Metad
         keywords: [
             activity.name,
             version.name,
-            "world first",
+            "first clear",
             "rankings",
             ...baseMetadata.keywords
         ],
@@ -100,25 +77,16 @@ export default async function Page({ params, searchParams }: DynamicParams) {
         notFound()
     }
 
-    const { version, activity, isPantheon } = definitions
+    const { version, activity } = definitions
 
     return (
         <Leaderboard
             heading={
                 <Splash
-                    tertiaryTitle={isPantheon ? activity.name : "First Completion Leaderboards"}
-                    title={isPantheon ? version.name : "First Completions Leaderboard"}
-                    subtitle={
-                        isPantheon
-                            ? "First Completions Leaderboard"
-                            : `${version.name} ${activity.name}`
-                    }>
-                    <CloudflareActivitySplash
-                        activityId={isPantheon ? version.associatedActivityId! : activity.id}
-                        versionId={isPantheon ? version.id : undefined}
-                        fill
-                        className="z-[-1]"
-                    />
+                    tertiaryTitle="First Completion Leaderboards"
+                    title="First Completions Leaderboard"
+                    subtitle={`${version.name} ${activity.name}`}>
+                    <CloudflareActivitySplash activityId={activity.id} fill className="z-[-1]" />
                 </Splash>
             }
             hasPages
@@ -126,11 +94,11 @@ export default async function Page({ params, searchParams }: DynamicParams) {
             external={false}
             pageProps={{
                 layout: "team",
-                queryKey: ["raidhub", "leaderboard", "first", params.raid, params.version],
+                queryKey: ["raidhub", "leaderboard", "first", params.dungeon, params.version],
                 entriesPerPage: 50,
                 apiUrl: "/leaderboard/team/first/{activity}/{version}",
                 params: {
-                    activity: params.raid,
+                    activity: params.dungeon,
                     version: params.version
                 }
             }}
@@ -140,7 +108,7 @@ export default async function Page({ params, searchParams }: DynamicParams) {
                     entriesPerPage={50}
                     apiUrl="/leaderboard/team/first/{activity}/{version}"
                     params={{
-                        activity: params.raid,
+                        activity: params.dungeon,
                         version: params.version
                     }}
                 />

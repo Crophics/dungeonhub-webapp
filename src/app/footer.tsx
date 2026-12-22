@@ -1,7 +1,5 @@
-import { Github, Mail, Twitter } from "lucide-react"
+import { type LucideIcon } from "lucide-react"
 import Link from "next/link"
-import { DiscordIcon } from "~/components/icons/DiscordIcon"
-import { KofiIcon } from "~/components/icons/Kofi"
 
 let version = "unknown"
 switch (process.env.APP_ENV) {
@@ -19,28 +17,8 @@ switch (process.env.APP_ENV) {
         break
 }
 
-const contactIcons = [
-    {
-        url: "https://ko-fi.com/raidhub",
-        Icon: KofiIcon
-    },
-    {
-        url: `https://discord.raidhub.io`,
-        Icon: DiscordIcon
-    },
-    {
-        url: "https://www.twitter.com/raidhubio",
-        Icon: Twitter
-    },
-    {
-        url: "https://github.com/Raid-Hub",
-        Icon: Github
-    },
-    {
-        url: `mailto:admin@raidhub.io`,
-        Icon: Mail
-    }
-]
+// DungeonHub has no community or contact channels yet; add them here. RaidHub's own channels are not ours to list.
+const contactIcons: { url: string; Icon: LucideIcon }[] = []
 
 export default function Footer() {
     return (
@@ -49,13 +27,18 @@ export default function Footer() {
             className="bg-background/40 border-border-dark/60 h-footer mt-auto flex min-w-full justify-between overflow-hidden border-y p-2 text-sm text-zinc-500 backdrop-blur-xs">
             <div className="flex h-full flex-col items-start justify-between">
                 <p>
-                    Developed by{" "}
-                    <Link href={`/newo`} className="font-extrabold uppercase">
-                        {"Newo"}
-                    </Link>
+                    Built on the open-source{" "}
+                    <Link
+                        href="https://github.com/Raid-Hub"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-extrabold">
+                        RaidHub
+                    </Link>{" "}
+                    project
                 </p>
                 <p>
-                    RaidHub <span className="text-zinc-400">{version}</span>
+                    DungeonHub <span className="text-zinc-400">{version}</span>
                 </p>
             </div>
             <div className="flex h-full flex-col items-end justify-between">

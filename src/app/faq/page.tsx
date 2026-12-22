@@ -5,7 +5,7 @@ import { baseMetadata } from "~/lib/metadata"
 export const dynamic = "force-static"
 
 const title = "FAQ"
-const description = "Frequently Asked Questions about RaidHub."
+const description = "Frequently Asked Questions about DungeonHub."
 export const metadata = {
     title,
     description,

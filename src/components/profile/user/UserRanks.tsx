@@ -15,7 +15,7 @@ export const UserRanks = () => {
         playerQuery.data && (
             <div className="grid grid-cols-5 gap-3 max-sm:grid-cols-2">
                 <StatCard
-                    title="WFR Score"
+                    title="Contest Rating"
                     leaderboardPath="world-first-rankings"
                     value={(playerQuery.data.stats.global.contest?.value ?? 0).toFixed(3)}
                     rank={playerQuery.data.stats.global.contest.rank ?? -1}
@@ -53,8 +53,8 @@ export const UserRanks = () => {
                     percentile={playerQuery.data.stats.global.sherpas.percentile ?? 0}
                 />
                 <StatCard
-                    title="In Raid Time"
-                    leaderboardPath="in-raid-time"
+                    title="In Dungeon Time"
+                    leaderboardPath="in-dungeon-time"
                     value={secondsToYDHMS(
                         playerQuery.data.stats.global.totalTimePlayed?.value ?? 0,
                         3

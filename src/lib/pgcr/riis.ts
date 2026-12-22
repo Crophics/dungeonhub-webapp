@@ -65,7 +65,7 @@ export function generateSortScore(
         c => c.startSeconds < Math.max(30, d.timePlayedSeconds / 50)
     )
         ? 20
-        : 0 // 20 points for starting the raid
+        : 0 // 20 points for starting the dungeon
 
     const scoreScore = 0.5 * (stats.score / 1000) // 0.5 points per 1000 score
 

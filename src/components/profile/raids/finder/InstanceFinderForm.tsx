@@ -10,6 +10,7 @@ import { Flex } from "~/components/__deprecated__/layout/Flex"
 import { Grid } from "~/components/__deprecated__/layout/Grid"
 import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManager"
 import { useSeasons } from "~/hooks/dexie"
+import { FIRETEAM_SIZE } from "~/lib/activity/fireteam"
 import { type ProfileProps } from "~/lib/profile/types"
 import { type InstanceFinderQuery } from "~/services/raidhub/types"
 import { useRaidHubResolvePlayer } from "~/services/raidhub/useRaidHubResolvePlayer"
@@ -43,6 +44,8 @@ const FormSchema = z.object({
                 iconPath: z.string().nullable()
             })
         )
+        // The API accepts up to FIRETEAM_SIZE - 1 extra players: a dungeon fireteam is 3 including this profile.
+        .max(FIRETEAM_SIZE - 1)
         .nullable(),
     activityId: zPreprocessEmptyStringAsUndefined("number"),
     versionId: zPreprocessEmptyStringAsUndefined("number"),
@@ -87,26 +90,17 @@ export const InstanceFinderForm = ({
         name: "players"
     })
 
-    const {
-        listedRaidIds,
-        pantheonIds,
-        getActivityString,
-        getVersionString,
-        getVersionsForActivity
-    } = useRaidHubManifest()
+    const { listedDungeonIds, getActivityString, getVersionString, getVersionsForActivity } =
+        useRaidHubManifest()
 
-    const activityOptions = useMemo(() => {
-        const ids = [...listedRaidIds]
-        for (const id of pantheonIds) {
-            if (!ids.includes(id)) {
-                ids.push(id)
-            }
-        }
-        return ids.map(id => ({
-            value: id,
-            label: getActivityString(id)
-        }))
-    }, [listedRaidIds, pantheonIds, getActivityString])
+    const activityOptions = useMemo(
+        () =>
+            listedDungeonIds.map(id => ({
+                value: id,
+                label: getActivityString(id)
+            })),
+        [listedDungeonIds, getActivityString]
+    )
 
     const selectedActivityId = form.watch("activityId")
     const parsedActivityId =
@@ -154,9 +148,11 @@ export const InstanceFinderForm = ({
                             margin: 0,
                             fontSize: "0.75rem"
                         }}>
-                        You may select up to 6 additional players
+                        You may select up to {FIRETEAM_SIZE - 1} additional players
                     </p>
-                    <FinderPlayerSearch onSelect={player => playersArray.append(player)} />
+                    {playersArray.fields.length < FIRETEAM_SIZE - 1 && (
+                        <FinderPlayerSearch onSelect={player => playersArray.append(player)} />
+                    )}
                     <PlayerGrid>
                         {player.data && <SinglePlayerDisplay player={player.data} />}
                         {playersArray.fields.map((field, index) => (

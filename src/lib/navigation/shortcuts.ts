@@ -1,4 +1,4 @@
-export type ProfileTab = "classic" | "pantheon" | "history" | "teammates" | "finder"
+export type ProfileTab = "classic" | "history" | "teammates" | "finder"
 
 const RESERVED_TOP_LEVEL_SEGMENTS = new Set([
     "account",

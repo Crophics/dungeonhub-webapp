@@ -26,12 +26,11 @@ import {
 import { ActivityHistoryLayout } from "./ActivityHistoryLayout"
 import { FilterContextProvider } from "./FilterContext"
 import { FilterSelect } from "./FilterSelect"
-import { PantheonLayout } from "./PantheonLayout"
 import { RaidCardContext } from "./RaidCardContext"
 import { Teammates } from "./Teammates"
 import { InstanceFinder } from "./finder/InstanceFinder"
 
-type TabTitle = "classic" | "pantheon" | "history" | "teammates" | "finder"
+type TabTitle = "classic" | "history" | "teammates" | "finder"
 
 export const RaidsWrapper = () => {
     const { destinyMembershipId, destinyMembershipType, ready } = usePageProps<ProfileProps>()
@@ -77,11 +76,11 @@ export const RaidsWrapper = () => {
         refresh: refreshActivities
     } = useRaidHubActivities(membershipIds)
 
-    const { listedRaidIds, pantheonIds } = useRaidHubManifest()
+    const { listedDungeonIds } = useRaidHubManifest()
 
     const leaderboardEntriesByRaid = useMemo(() => {
         const raidToData = new Collection<number, RaidHubWorldFirstEntry | null>(
-            listedRaidIds.map(raid => [raid, null])
+            listedDungeonIds.map(raid => [raid, null])
         )
 
         players.forEach(p => {
@@ -94,7 +93,7 @@ export const RaidsWrapper = () => {
         })
 
         return raidToData
-    }, [listedRaidIds, players])
+    }, [listedDungeonIds, players])
 
     const activitiesByRaid = useMemo(() => {
         if (isLoadingActivities) return null
@@ -134,7 +133,7 @@ export const RaidsWrapper = () => {
                         $minCardWidthMobile={300}
                         $fullWidth
                         $relative>
-                        {listedRaidIds.map(raidId => (
+                        {listedDungeonIds.map(raidId => (
                             <RaidCardContext
                                 key={raidId}
                                 activities={activitiesByRaid?.get(raidId)}
@@ -147,16 +146,6 @@ export const RaidsWrapper = () => {
                             </RaidCardContext>
                         ))}
                     </Grid>
-                )
-            case "pantheon":
-                return (
-                    <PantheonLayout
-                        instances={pantheonIds.map(
-                            id => activitiesByRaid?.get(id) ?? new Collection()
-                        )}
-                        isLoading={isLoadingActivities || !areMembershipsFetched}
-                        isExpanded={isExpanded}
-                    />
                 )
             case "history":
                 return (
@@ -175,8 +164,7 @@ export const RaidsWrapper = () => {
         }
     }, [
         tab,
-        listedRaidIds,
-        pantheonIds,
+        listedDungeonIds,
         isLoadingActivities,
         areMembershipsFetched,
         activities,
@@ -204,9 +192,6 @@ export const RaidsWrapper = () => {
                     <Tab aria-selected={tab === "classic"} onClick={() => setTab("classic")}>
                         Classic
                     </Tab>
-                    <Tab aria-selected={tab === "pantheon"} onClick={() => setTab("pantheon")}>
-                        Pantheon
-                    </Tab>
                     <Tab aria-selected={tab === "history"} onClick={() => setTab("history")}>
                         History
                     </Tab>
@@ -218,7 +203,7 @@ export const RaidsWrapper = () => {
                     </Tab>
                 </TabSelector>
                 <Flex $padding={0}>
-                    {(tab === "classic" || tab === "pantheon") && (
+                    {tab === "classic" && (
                         <>
                             <Flex $padding={0.2} $gap={0.4} $direction="column">
                                 <H4
@@ -265,7 +250,7 @@ export const RaidsWrapper = () => {
                                 }}
                                 sx={20}
                                 color={isLoadingMainData ? "lightGray" : "white"}
-                                hoverColor={isLoadingMainData ? undefined : "orange"}
+                                hoverColor={isLoadingMainData ? undefined : "brand"}
                                 cursor={isLoadingMainData ? "not-allowed" : "pointer"}
                             />
                         </Flex>

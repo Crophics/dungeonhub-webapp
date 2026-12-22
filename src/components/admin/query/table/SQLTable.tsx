@@ -82,7 +82,7 @@ export function SQLTable<T extends string[]>({
                     </Table>
                     <Attribution>
                         <span>Source: </span>
-                        <Link href="https://raidhub.io">raidhub.io</Link>
+                        <Link href="/">DungeonHub</Link>
                     </Attribution>
                 </div>
             </TableArea>
@@ -114,6 +114,6 @@ const Attribution = styled.div`
 
     & a {
         letter-spacing: 0.04em;
-        color: ${({ theme }) => theme.colors.text.orange};
+        color: ${({ theme }) => theme.colors.text.brand};
     }
 `

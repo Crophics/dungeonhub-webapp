@@ -41,7 +41,6 @@ export const LeaderboardControls = (props: { hasPages: boolean; hasSearch: boole
                 throw new Error("This function should not be called when search is enabled")
             }
 
-            // @ts-expect-error generic hell
             return await getRaidHubApi(apiUrl, params, {
                 search: membershipId,
                 count: entriesPerPage
@@ -88,7 +87,7 @@ export const LeaderboardControls = (props: { hasPages: boolean; hasSearch: boole
                     <ReloadArrow
                         sx={25}
                         color="white"
-                        hoverColor="orange"
+                        hoverColor="brand"
                         pointer
                         onClick={() => queryClient.refetchQueries(pagedQueryKey)}
                     />
@@ -97,7 +96,7 @@ export const LeaderboardControls = (props: { hasPages: boolean; hasSearch: boole
                             <PreviousArrowSkip
                                 sx={20}
                                 color={!isFirstPage ? "white" : "gray"}
-                                hoverColor="orange"
+                                hoverColor="brand"
                                 pointer
                                 aria-disabled={isFirstPage}
                                 onClick={!isFirstPage ? handleGoToFirstPage : undefined}
@@ -105,7 +104,7 @@ export const LeaderboardControls = (props: { hasPages: boolean; hasSearch: boole
                             <PreviousArrow
                                 sx={20}
                                 color={canGoBack ? "white" : "gray"}
-                                hoverColor="orange"
+                                hoverColor="brand"
                                 pointer
                                 aria-disabled={!canGoBack}
                                 onClick={canGoBack ? handleBackwards : undefined}
@@ -113,7 +112,7 @@ export const LeaderboardControls = (props: { hasPages: boolean; hasSearch: boole
                             <NextArrow
                                 sx={20}
                                 color={canGoForward ? "white" : "gray"}
-                                hoverColor="orange"
+                                hoverColor="brand"
                                 pointer
                                 aria-disabled={!canGoForward}
                                 onClick={canGoForward ? handleForwards : undefined}

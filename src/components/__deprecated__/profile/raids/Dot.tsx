@@ -12,6 +12,7 @@ import {
 import RaidSkull from "~/components/icons/RaidSkull"
 import { useRaidCardContext } from "~/components/profile/raids/RaidCardContext"
 import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManager"
+import { LOWMAN_MAX_PLAYERS, isWithinFireteam } from "~/lib/activity/fireteam"
 import { DotBlacklisted, DotFail, DotFlawless, DotSuccess, DotTaxi } from "~/lib/profile/constants"
 import { type RaidHubInstanceForPlayer } from "~/services/raidhub/types"
 import { RADIUS, SKULL_FACTOR, SPACING, STAR_OFFSETS } from "./DotGraph"
@@ -30,7 +31,7 @@ type DotProps = {
 const Dot = memo(function Dot({ centerX, activity, centerY, isTargeted, setTooltip }: DotProps) {
     const { raidId } = useRaidCardContext()
     const { getActivityDefinition } = useRaidHubManifest()
-    const isRaid = !!getActivityDefinition(raidId)?.isRaid
+    const isDungeon = !!getActivityDefinition(raidId)?.isDungeon
     const ref = useRef<HTMLAnchorElement | null>(null)
     const handleHover = useCallback(
         ({ clientX, currentTarget }: MouseEvent) => {
@@ -105,10 +106,11 @@ const Dot = memo(function Dot({ centerX, activity, centerY, isTargeted, setToolt
                 cy={centerY}
             />
 
-            {activity.completed && activity.playerCount <= 3 ? (
+            {activity.completed && activity.playerCount <= LOWMAN_MAX_PLAYERS ? (
                 <Star x={centerX} y={centerY} spinning={activity.playerCount === 1} />
             ) : (
-                isRaid &&
+                isDungeon &&
+                isWithinFireteam(activity.playerCount) &&
                 (activity.isContest || activity.isDayOne) && (
                     <RaidSkull
                         color="white"

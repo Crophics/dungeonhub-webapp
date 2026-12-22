@@ -14,15 +14,15 @@ export const generatePlayerMetadata = ({
     vanity: string | null
     destinyMembershipId: string
 }): Metadata => {
-    const description = `View ${username}'s raid stats, achievements, tags, and more`
+    const description = `View ${username}'s dungeon stats, achievements, tags, and more`
     return {
         title: displayName,
         description,
         keywords: [
             ...baseMetadata.keywords,
-            "raid report",
+            "dungeon report",
             "profile",
-            "raid history",
+            "dungeon history",
             displayName,
             username
         ],

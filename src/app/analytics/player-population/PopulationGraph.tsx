@@ -35,7 +35,7 @@ export const PopulationGraph = memo(function PopulationGraph({
 }) {
     const [selectedLine, setSelectedLine] = useState<number | null>(null)
     const { locale, userAgent } = useLocale()
-    const { activeRaids, getActivityDefinition } = useRaidHubManifest()
+    const { activeDungeons, getActivityDefinition } = useRaidHubManifest()
 
     const isMobile = userAgent.device.type === "mobile"
     const width = isMobile ? 350 : 1150
@@ -141,7 +141,7 @@ export const PopulationGraph = memo(function PopulationGraph({
                         setSelectedLine(old => (old === raidId ? null : raidId))
                     }}
                 />
-                {activeRaids.map(raidId => (
+                {activeDungeons.map(raidId => (
                     <Line
                         key={raidId}
                         dataKey={`population.${raidId}`}

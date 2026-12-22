@@ -7,8 +7,8 @@ import { $media } from "~/lib/media"
 
 export const HeaderLogo = () => (
     <Flex $padding={0.2}>
-        <Image src="/logo.png" alt="logo" width={35} height={35} />
-        <TextLogo>RaidHub</TextLogo>
+        <Image src="/logo.svg" alt="DungeonHub logo" width={35} height={35} unoptimized />
+        <TextLogo>DungeonHub</TextLogo>
     </Flex>
 )
 

@@ -1,9 +1,11 @@
 import Link from "next/link"
 import Checkmark from "~/components/icons/Checkmark"
 import Xmark from "~/components/icons/Xmark"
+import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManager"
 import { useActivityDisplayParts } from "~/hooks/useActivityDisplayParts"
+import { isRiteOfTheNineVersion } from "~/lib/activity/versions"
 import { cn } from "~/lib/tw"
-import { Tag } from "~/models/tag"
+import { StatusLabel } from "~/models/tag"
 import { type RaidHubInstanceForPlayer } from "~/services/raidhub/types"
 import { Badge } from "~/shad/badge"
 import { secondsToHMS } from "~/util/presentation/formatting"
@@ -19,6 +21,10 @@ export const ActivityAttemptRow = ({
         includeFresh: false,
         excludeTitle: true
     })
+    const { getVersionString } = useRaidHubManifest()
+    const riteTierName = isRiteOfTheNineVersion(activity.versionId)
+        ? getVersionString(activity.versionId)
+        : null
     const completed = activity.player.completed
     const date = new Date(activity.dateCompleted)
 
@@ -43,10 +49,17 @@ export const ActivityAttemptRow = ({
                         <Badge
                             key={tag}
                             variant="outline"
+                            title={
+                                tag === StatusLabel.CHECKPOINT && display.checkpointName
+                                    ? `Started from a checkpoint (${display.checkpointName})`
+                                    : undefined
+                            }
                             className={cn(
                                 "border-border/50 bg-background/30 h-5 px-1.5 py-0 text-[10px] font-medium backdrop-blur-sm",
-                                tag === Tag.CHECKPOINT &&
-                                    "border-pink-500/30 bg-pink-500/10 text-pink-200"
+                                tag === StatusLabel.CHECKPOINT &&
+                                    "border-pink-500/30 bg-pink-500/10 text-pink-200",
+                                tag === riteTierName &&
+                                    "border-teal-500/30 bg-teal-500/10 text-teal-200"
                             )}>
                             {tag}
                         </Badge>

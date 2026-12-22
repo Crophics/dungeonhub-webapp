@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
-import { getPgcrShortActivityName } from "~/lib/pgcr/formatting"
-import { Tag } from "~/models/tag"
+import { getLowmanTag } from "~/lib/activity/tags"
+import { DungeonVersion } from "~/lib/activity/versions"
 import { RaidHubError } from "~/services/raidhub/RaidHubError"
 import { getRaidHubApi } from "~/services/raidhub/common"
 import { type RaidHubInstanceExtended } from "~/services/raidhub/types"
@@ -34,22 +34,15 @@ export const prefetchActivity = reactRequestDedupe(async (instanceId: string) =>
 })
 
 export const getMetaData = (activity: RaidHubInstanceExtended) => {
-    const lowmanPrefix = activity.completed
-        ? activity.playerCount === 1
-            ? Tag.SOLO
-            : activity.playerCount === 2
-              ? Tag.DUO
-              : activity.playerCount === 3
-                ? Tag.TRIO
-                : null
-        : null
-    const flawlessPrefix = activity.flawless ? "Flawless" : null
+    // "Solo Flawless" / "Duo" etc., or "Flawless" for larger fireteams; never a lowman tag above two players.
+    const lowmanTag = getLowmanTag(activity)
+    const lowmanPrefix = lowmanTag
+    const flawlessPrefix = !lowmanTag && activity.completed && activity.flawless ? "Flawless" : null
 
-    const versionPrefix = activity.versionId === 1 ? null : activity.metadata.versionName
+    const versionPrefix =
+        activity.versionId === DungeonVersion.Standard ? null : activity.metadata.versionName
 
-    const activityName = activity.metadata.isRaid
-        ? activity.metadata.activityName
-        : getPgcrShortActivityName(activity.metadata.activityName)
+    const activityName = activity.metadata.activityName
 
     const resultSuffix = activity.completed
         ? activity.fresh === false

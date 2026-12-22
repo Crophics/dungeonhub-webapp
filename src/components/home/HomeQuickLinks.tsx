@@ -17,7 +17,7 @@ import { cn } from "~/lib/tw"
 const navLinks: { title: string; href: string; icon: LucideIcon }[] = [
     { title: "Clans", href: "/clans", icon: Users },
     {
-        title: "WF Rankings",
+        title: "Contest Rating",
         href: "/leaderboards/individual/global/world-first-rankings",
         icon: ChartNoAxesColumnDecreasing
     },
@@ -39,8 +39,8 @@ const navLinks: { title: string; href: string; icon: LucideIcon }[] = [
         icon: HeartHandshake
     },
     {
-        title: "In Raid Time",
-        href: "/leaderboards/individual/global/in-raid-time",
+        title: "In Dungeon Time",
+        href: "/leaderboards/individual/global/in-dungeon-time",
         icon: Hourglass
     }
 ]

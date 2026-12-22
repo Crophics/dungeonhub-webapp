@@ -194,24 +194,24 @@
 
 /* Handle */
 .dots-container::-webkit-scrollbar-thumb {
-    background: rgba(253, 149, 22, 0.895);
+    background: var(--raidhub);
     border-radius: 10px;
 }
 
 /* Handle on hover */
 .dots-container::-webkit-scrollbar-thumb:hover {
-    background: rgba(247, 187, 97, 0.895);
+    background: var(--hyperlink);
 }
 
 /* Firefox scrollbar styles */
 .dots-container {
     scrollbar-width: thin;
-    scrollbar-color: rgba(253, 149, 22, 0.895) #29292930;
+    scrollbar-color: var(--raidhub) #29292930;
 }
 
 /* Handle on hover for Firefox */
 .dots-container:hover {
-    scrollbar-color: rgba(247, 187, 97, 0.895) #29292930;
+    scrollbar-color: var(--hyperlink) #29292930;
 }
 
 /* Remove arrows on Chrome Windows */
@@ -310,7 +310,7 @@
 }
 
 .timing a {
-    color: #ffc7b4;
+    color: var(--hyperlink);
 }
 
 .timings-number {

@@ -1,14 +1,14 @@
 /* eslint-disable jsx-a11y/alt-text, @next/next/no-img-element */
 import { ImageResponse } from "next/og"
 import { saferFetch } from "~/lib/server/saferFetch"
+import { baseUrl } from "~/lib/server/utils"
 import { bungieClanBannerBannerLayerUrl } from "~/util/destiny"
 import { RGBAToHex } from "~/util/destiny/rgba"
 import { getClan, getClanBannerDefinitions, type PageProps } from "../server"
 
 export const runtime = "edge"
 
-const mast =
-    "https://cdn.raidhub.io/cdn-cgi/imagedelivery/85AvSk7Z9-QdHfmk4t5dsw/3be0c292-1e86-4206-189a-ab6cd337d900/medium"
+const mast = baseUrl + "/clan/mast.png"
 const sizeFactor = 50
 
 export default async function Image({ params: { groupId } }: PageProps) {

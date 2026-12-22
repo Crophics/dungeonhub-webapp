@@ -2,12 +2,12 @@
 
 import { type QueryKey } from "@tanstack/react-query"
 import Image from "next/image"
+import { type LeaderboardEntry } from "~/app/leaderboards/LeaderboardEntries"
 import { LeaderboardEntriesLoadingWrapper } from "~/app/leaderboards/LeaderboardEntriesLoadingWrapper"
 import { useLeaderboard } from "~/app/leaderboards/useLeaderboard"
 import { SpeedrunPlacementIcons, type RTABoardCategory } from "~/lib/speedrun/speedrun-com-mappings"
 import { getSpeedrunComLeaderboard } from "~/services/speedrun-com/getSpeedrunComLeaderboard"
 import { o } from "~/util/o"
-import { type LeaderboardEntry } from "../../../../LeaderboardEntries"
 
 export const SpeedrunEntries = (props: {
     raidPath: string

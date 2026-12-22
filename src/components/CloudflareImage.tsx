@@ -2,6 +2,7 @@
 
 import Image, { type ImageLoader } from "next/image"
 import { useCallback, type ComponentPropsWithoutRef } from "react"
+import { SPLASH_PLACEHOLDER_URL } from "~/lib/splash"
 import { cn } from "~/lib/tw"
 import { type ImageSize } from "~/services/raidhub/types"
 import { useRaidHubManifest } from "./providers/RaidHubManifestManager"
@@ -34,95 +35,22 @@ const cloudflareVariants: {
     }
 ]
 
-export const FallbackSplash = "https://cdn.raidhub.io/content/splash/pantheon/large.jpg"
-
-const CloudflareStaticImages = {
-    raidhubCitySplash: {
-        path: "splash/raidhub/city",
-        variants: {
-            tiny: "tiny.avif",
-            small: "small.avif",
-            medium: "medium.avif",
-            large: "large.avif"
-        }
-    },
-    g2gBanner: {
-        path: "g2g/banner",
-        variants: {
-            tiny: "tiny.png",
-            small: "small.png",
-            medium: "medium.png",
-            large: "large.png"
-        }
-    },
-    bungieFoundation: {
-        path: "bungieFoundation/banner",
-        variants: {
-            tiny: "tiny.png",
-            small: "small.png",
-            medium: "medium.png"
-        }
-    },
-    genericRaidSplash: {
-        path: "splash/pantheon",
-        variants: {
-            tiny: "tiny.jpg",
-            small: "small.jpg",
-            medium: "medium.jpg",
-            large: "large.jpg"
-        }
-    },
-    worldFirstSplash: {
-        path: "splash/world-first-belt",
-        variants: {
-            small: "small.jpg",
-            medium: "medium.jpg",
-            large: "large.jpg"
-        }
-    },
-    speedrunPanelSplash: {
-        path: "splash/speedrun-panel",
-        variants: {
-            small: "small.jpg",
-            medium: "medium.webp"
-        }
-    }
-} as const satisfies Record<
-    string,
-    { path: string; variants: Partial<Record<(typeof cloudflareVariants)[number]["name"], string>> }
->
-
-export type CloudflareStaticImageId = keyof typeof CloudflareStaticImages
-
-const cloudflareStaticImageLoader: ImageLoader = ({ src: id, width, quality }) => {
-    // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-    const minWidth = (width * (quality || 75)) / 100
-
-    const img = CloudflareStaticImages[id as CloudflareStaticImageId]
-
-    const variants = cloudflareVariants.filter(item => item.name in img.variants)
-    const variant = (variants.find(item => item.w >= minWidth) ?? variants[variants.length - 1])
-        .name
-
-    return `https://cdn.raidhub.io/content/${img.path}/${
-        img.variants[variant as keyof typeof img.variants]
-    }`
-}
+export const FallbackSplash = SPLASH_PLACEHOLDER_URL
 
 type StrippedImageProps = Omit<ComponentPropsWithoutRef<typeof Image>, "alt" | "src" | "loader"> & {
     alt?: string
 }
 
-export const CloudflareStaticImage = ({
-    cloudflareId,
-    alt = "",
-    ...props
-}: { cloudflareId: CloudflareStaticImageId } & StrippedImageProps) => (
-    <Image loader={cloudflareStaticImageLoader} {...props} src={cloudflareId} alt={alt} />
-)
+/**
+ * Badge and content icons. Absolute URLs are used as-is; relative content paths resolve under
+ * NEXT_PUBLIC_CONTENT_CDN_URL when DungeonHub has a content CDN, and fall back to the local logo otherwise.
+ */
+const contentCdnUrl = process.env.NEXT_PUBLIC_CONTENT_CDN_URL?.replace(/\/+$/, "")
 
 const cloudflareIconLoader: ImageLoader = ({ src: path }) => {
-    return `https://cdn.raidhub.io/content/${path.startsWith("/") ? path.slice(1) : path}`
+    if (/^https?:\/\//.test(path)) return path
+    if (!contentCdnUrl) return "/logo.svg"
+    return `${contentCdnUrl}/${path.startsWith("/") ? path.slice(1) : path}`
 }
 
 export const CloudflareIcon = ({
@@ -139,23 +67,18 @@ export const CloudflareActivitySplash = ({
     alt,
     ...props
 }: { activityId: number; versionId?: number } & StrippedImageProps) => {
-    const {
-        getImageVariantsForActivity,
-        getImageVariantsForVersion,
-        getActivityDefinition,
-        getVersionString,
-        pantheonVersions
-    } = useRaidHubManifest()
+    const { getImageVariantsForActivity, getImageVariantsForVersion, getActivityDefinition } =
+        useRaidHubManifest()
 
     const loader = useCallback<ImageLoader>(
         ({ width, quality }) => {
             // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
             const minWidth = (width * (quality || 75)) / 100
 
-            const splashVariants =
-                versionId != null && pantheonVersions.includes(versionId)
-                    ? getImageVariantsForVersion(versionId)
-                    : getImageVariantsForActivity(activityId)
+            const versionVariants = versionId != null ? getImageVariantsForVersion(versionId) : []
+            const splashVariants = versionVariants.length
+                ? versionVariants
+                : getImageVariantsForActivity(activityId)
             if (!splashVariants.length) {
                 return FallbackSplash
             }
@@ -171,21 +94,11 @@ export const CloudflareActivitySplash = ({
 
             return content.url
         },
-        [
-            activityId,
-            versionId,
-            pantheonVersions,
-            getImageVariantsForActivity,
-            getImageVariantsForVersion
-        ]
+        [activityId, versionId, getImageVariantsForActivity, getImageVariantsForVersion]
     )
 
     const activityDefinition = getActivityDefinition(activityId)
-    const altText =
-        alt ??
-        (activityDefinition?.isRaid
-            ? activityDefinition.name
-            : getVersionString(versionId ?? activityId))
+    const altText = alt ?? activityDefinition?.name ?? "Dungeon splash art"
 
     return (
         <Image

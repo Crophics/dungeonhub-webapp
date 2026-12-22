@@ -1,5 +1,6 @@
 import { useMemo } from "react"
 import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManager"
+import { getLowmanTag } from "~/lib/activity/tags"
 import { DotBlacklisted, DotFail, DotFlawless, DotSuccess, DotTaxi } from "~/lib/profile/constants"
 import { Tag } from "~/models/tag"
 import type { RaidHubInstanceForPlayer } from "~/services/raidhub/types"
@@ -30,15 +31,7 @@ const DotTooltip = ({ offset, isShowing, activity }: DotTooltipProps) => {
         [activity.versionId, getVersionString]
     )
 
-    const lowman = activity.completed
-        ? activity.playerCount === 1
-            ? Tag.SOLO
-            : activity.playerCount === 2
-              ? Tag.DUO
-              : activity.playerCount === 3
-                ? Tag.TRIO
-                : null
-        : null
+    const lowman = getLowmanTag(activity)
 
     return (
         <div
@@ -63,7 +56,7 @@ const DotTooltip = ({ offset, isShowing, activity }: DotTooltipProps) => {
             <hr />
             <div className={styles["dot-tooltip-tags"]}>
                 <span>{lowman}</span>
-                <span>{activity.flawless && Tag.FLAWLESS}</span>
+                <span>{!lowman && activity.flawless && Tag.FLAWLESS}</span>
                 <span className={styles["dot-tooltip-wrap"]}>{versionString}</span>
             </div>
         </div>
