@@ -129,7 +129,7 @@ export function CreateBadgeForm() {
                                     </span>
                                     <div className="relative h-6 w-6">
                                         <Image
-                                            src={data.icon || "/placeholder.svg"}
+                                            src={data.icon || "/logo.svg"}
                                             alt={data.name}
                                             fill
                                             className="object-contain"

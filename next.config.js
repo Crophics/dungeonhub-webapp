@@ -21,7 +21,8 @@ const nextConfig = {
         APP_ENV: process.env.APP_ENV,
         APP_VERSION: process.env.APP_VERSION,
         BUNGIE_API_KEY: process.env.BUNGIE_API_KEY,
-        RAIDHUB_API_URL: process.env.RAIDHUB_API_URL ?? "https://api.raidhub.io",
+        // DungeonHub runs its own API; never fall back to RaidHub production (https://api.raidhub.io)
+        RAIDHUB_API_URL: process.env.RAIDHUB_API_URL ?? "http://localhost:8000",
         RAIDHUB_API_KEY: process.env.RAIDHUB_API_KEY,
         SENTRY_DSN: process.env.SENTRY_DSN,
         NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,

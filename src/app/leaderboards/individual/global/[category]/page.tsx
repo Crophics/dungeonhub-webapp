@@ -1,8 +1,7 @@
 import { type Metadata } from "next"
-import Image from "next/image"
 import { notFound } from "next/navigation"
+import { CloudflareActivitySplash } from "~/components/CloudflareImage"
 import { baseMetadata } from "~/lib/metadata"
-import { SPLASH_PLACEHOLDER_URL } from "~/lib/splash"
 import { type PathParamsForLeaderboardURL } from "~/services/raidhub/types"
 import { Leaderboard } from "../../../Leaderboard"
 import { LeaderboardSSR } from "../../../LeaderboardSSR"
@@ -24,6 +23,18 @@ const GLOBAL_CATEGORY_TITLES = {
     "world-first-rankings": "Contest Rating",
     "in-dungeon-time": "In Dungeon Time"
 } as const satisfies Record<CategoryParam, string>
+
+// Bungie splash art for each global board, by DungeonHub activity id (core seeds): Equilibrium, Sundered
+// Doctrine, Vesper's Host, Warlord's Ruin, Ghosts of the Deep and Spire of the Watcher. An id without art
+// falls back to the placeholder.
+const GLOBAL_CATEGORY_SPLASH_ACTIVITY = {
+    "full-clears": 11,
+    clears: 10,
+    sherpas: 9,
+    "in-dungeon-time": 8,
+    "world-first-rankings": 7,
+    speedrun: 6
+} as const satisfies Record<CategoryParam, number>
 
 const tryGetCategoryTitle = (category: string) =>
     GLOBAL_CATEGORY_TITLES[category as CategoryParam] ?? null
@@ -81,12 +92,12 @@ export default async function Page({ params, searchParams }: DynamicParams) {
             external={false}
             heading={
                 <Splash title={categoryName} tertiaryTitle="Global Leaderboards">
-                    <Image
-                        src={SPLASH_PLACEHOLDER_URL}
+                    <CloudflareActivitySplash
+                        activityId={GLOBAL_CATEGORY_SPLASH_ACTIVITY[params.category]}
                         alt=""
-                        unoptimized
-                        className="z-[-1] object-cover"
                         fill
+                        priority
+                        className="z-[-1]"
                     />
                 </Splash>
             }

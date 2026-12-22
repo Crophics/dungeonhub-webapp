@@ -51,11 +51,6 @@ export function CommunityProfiles() {
                 icon="https://guardian.report/favicon.ico"
             />
             <Profile
-                title="Dungeon Report"
-                url={`https://dungeon.report/${membershipTypeS}/${props.destinyMembershipId}`}
-                icon="https://dungeon.report/favicon.ico"
-            />
-            <Profile
                 title="Bungie.net"
                 url={`https://www.bungie.net/7/en/User/Profile/${props.destinyMembershipType}/${props.destinyMembershipId}`}
                 icon="https://www.bungie.net/favicon.ico"

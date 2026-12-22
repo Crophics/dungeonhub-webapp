@@ -39,7 +39,7 @@ export function BadgesDisplay() {
                                     <TableCell>
                                         <div className="relative h-10 w-10">
                                             <CloudflareIcon
-                                                path={badge.icon || "/placeholder.svg"}
+                                                path={badge.icon || "/logo.svg"}
                                                 alt={badge.name}
                                                 fill
                                                 className="object-contain"
