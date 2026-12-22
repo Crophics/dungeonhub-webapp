@@ -5,7 +5,7 @@
     "scripts": {
         "prepare": "husky",
         "dev": "next dev --experimental-https",
-        "docs": "openapi-typescript https://api-docs.raidhub.io/openapi.json -o ./src/services/raidhub/openapi.d.ts --immutable-types",
+        "docs": "openapi-typescript https://raw.githubusercontent.com/Crophics/dungeonhub-api/dungeonhub/open-api/openapi.json -o ./src/services/raidhub/openapi.d.ts --immutable-types",
         "docs:dev": "openapi-typescript http://localhost:8000/static/openapi -o ./src/services/raidhub/openapi.d.ts --immutable-types",
         "migrate:create": "prisma migrate dev --create-only",
         "migrate:drift": "prisma migrate diff --to-migrations \"./prisma/migrations\" --from-schema-datamodel \"./prisma/schema.prisma\" --exit-code",

@@ -17,6 +17,8 @@ concurrency:
 jobs:
     deploy:
         name: Deploy to Production
+        # Stays off until DungeonHub's own hosting is configured; see DEPLOYMENT.md.
+        if: vars.DEPLOY_ENABLED == 'true'
         runs-on: ubuntu-latest
 
         steps:
@@ -81,11 +83,11 @@ jobs:
                     list=$(vercel list --environment production --token=${{ secrets.VERCEL_TOKEN }} 2>&1 1>/dev/null)
                     url=$(echo $list | awk '{for(i=1;i<=NF;i++) if($i == "●" && ($(i+1) == "Building" || $(i+1) == "Queued")) print $(i-1)}' | head -n 1)
                     echo "Deployment URL: $url"
-                    deployment=$(vercel inspect $url --wait --timeout 5m --scope raidhub --token=${{ secrets.VERCEL_TOKEN }} 2>&1)
+                    deployment=$(vercel inspect $url --wait --timeout 5m --scope ${{ vars.VERCEL_SCOPE }} --token=${{ secrets.VERCEL_TOKEN }} 2>&1)
 
                     if echo $deployment | grep -q "● Ready"; then
                       echo "Deployment successful"
-                      vercel inspect $url --scope raidhub --token=${{ secrets.VERCEL_TOKEN }}
+                      vercel inspect $url --scope ${{ vars.VERCEL_SCOPE }} --token=${{ secrets.VERCEL_TOKEN }}
                     else
                       echo "Deployment failed"
                       exit 1
@@ -106,8 +108,8 @@ jobs:
             - name: Sync Sentry release and resolve issues
               env:
                   SENTRY_ISSUE_AUTH_TOKEN: ${{ secrets.SENTRY_ISSUE_AUTH_TOKEN }}
-                  SENTRY_ORG: raidhub
-                  SENTRY_PROJECT: website
+                  SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+                  SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
               run: |
                   chmod +x ./.github/scripts/sync-sentry-release.sh
                   ./.github/scripts/sync-sentry-release.sh
