@@ -7,14 +7,15 @@
 set -euo pipefail
 
 APP_VERSION="${APP_VERSION:?APP_VERSION is required}"
-ORG="${SENTRY_ORG:-raidhub}"
-PROJECT="${SENTRY_PROJECT:-website}"
 TOKEN="${SENTRY_ISSUE_AUTH_TOKEN:-}"
 
 if [[ -z "$TOKEN" ]]; then
     echo "SENTRY_ISSUE_AUTH_TOKEN not set — skipping Sentry issue resolution."
     exit 0
 fi
+
+ORG="${SENTRY_ORG:?SENTRY_ORG is required}"
+PROJECT="${SENTRY_PROJECT:?SENTRY_PROJECT is required}"
 
 COMMIT_SHA="${GITHUB_SHA:-}"
 COMMIT_MSG=""

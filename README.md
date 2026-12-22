@@ -8,7 +8,7 @@ Clone the project and then
 
 # Deployments
 
-TBD
+See [DEPLOYMENT.md](./DEPLOYMENT.md).
 
 # Tech Stack
 

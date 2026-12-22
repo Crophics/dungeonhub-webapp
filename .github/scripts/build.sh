@@ -3,7 +3,7 @@ if [ "$VERCEL_GIT_COMMIT_REF" = "main" ] && [ "$VERCEL_ENV" = "preview" ]; then
 
     export APP_ENV="staging"
     export APP_VERSION=$(date '+%Y%m%d')-$VERCEL_GIT_COMMIT_SHA
-    export DEPLOY_URL="https://staging.raidhub.io"
+    export DEPLOY_URL="https://${STAGING_DOMAIN:?STAGING_DOMAIN is required for staging builds}"
 
     bun prisma generate
     bun next build
