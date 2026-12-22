@@ -18,7 +18,11 @@ import { useActivityDefinition, useActivityModeDefinition, useItemDefinition } f
 import { useTimer } from "~/hooks/util/useTimer"
 import type { ProfileProps } from "~/lib/profile/types"
 import { sentryOptionalQueryMeta } from "~/lib/sentry/react-query"
-import { useProfileLiveData, useProfileTransitory } from "~/services/bungie/hooks"
+import {
+    useLinkedProfiles,
+    useProfileLiveData,
+    useProfileTransitory
+} from "~/services/bungie/hooks"
 import {
     fetchRaidHubPlayersBasic,
     playersBasicByMembershipId
@@ -140,7 +144,10 @@ const CurrentActivityCard = (props: {
     )
 
     const queryClient = useQueryClient()
-    const { data: resolvedById = new Map<string, RaidHubPlayerInfo>() } = useQuery({
+    const {
+        data: resolvedById = new Map<string, RaidHubPlayerInfo>(),
+        isFetched: arePlayersResolved
+    } = useQuery({
         queryKey: ["raidhub", "player", "basic", "fireteam", sortedPartyMemberIds] as const,
         queryFn: async () => {
             const players = await fetchRaidHubPlayersBasic(sortedPartyMemberIds)
@@ -196,6 +203,7 @@ const CurrentActivityCard = (props: {
                             <PartyMember
                                 key={pm.membershipId}
                                 partyMember={pm}
+                                arePlayersResolved={arePlayersResolved}
                                 resolvedPlayer={resolvedById.get(pm.membershipId)}
                             />
                         ))}
@@ -208,16 +216,27 @@ const CurrentActivityCard = (props: {
 
 const PartyMember = ({
     partyMember,
+    arePlayersResolved,
     resolvedPlayer
 }: {
     partyMember: DestinyProfileTransitoryPartyMember
+    arePlayersResolved: boolean
     resolvedPlayer?: RaidHubPlayerInfo
 }) => {
     const emblem = useItemDefinition(partyMember.emblemHash)
-    const displayName = resolvedPlayer
-        ? getBungieDisplayName(resolvedPlayer)
-        : partyMember.displayName?.trim() || partyMember.membershipId
-    const iconSrc = resolvedPlayer
+    // A player our API has not looked up yet has no name, and Bungie leaves names out of party members
+    const isNameless = !resolvedPlayer?.bungieGlobalDisplayName && !resolvedPlayer?.displayName
+    const { data: linkedProfile } = useLinkedProfiles(
+        { membershipId: partyMember.membershipId },
+        {
+            enabled: arePlayersResolved && isNameless,
+            select: data => data.profiles.find(p => p.membershipId === partyMember.membershipId)
+        }
+    )
+    const displayName = getBungieDisplayName(
+        (isNameless ? linkedProfile : resolvedPlayer) ?? partyMember
+    )
+    const iconSrc = resolvedPlayer?.iconPath
         ? bungieProfileIconUrl(resolvedPlayer.iconPath)
         : bungieEmblemUrl(emblem)
 
