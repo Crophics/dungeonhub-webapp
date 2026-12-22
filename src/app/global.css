@@ -9,37 +9,37 @@
     -webkit-box-sizing: border-box;
 }
 
-/* RaidHub's layered ambient light, cooled: the same five-stop 90deg sweep over the #010011 base, with the
-   warm centre band (rgb 23 1 13) turned deep sapphire and the amber edge (rgb 19 3 1) a dark cyan, plus faint
-   radial glows in sapphire #0f294a / #1e3a8a, midnight indigo #1e1b4b and cyan #0e7490. The glows stay low
-   enough that the translucent cards and rows read as neutral glass over them. */
+/* RaidHub's layered ambient light, cooled and kept as restrained as RaidHub's: its five-stop 90deg sweep over a
+   deep obsidian #07080b base, with the warm centre band turned sapphire and the amber edge a dark cyan, plus faint
+   radial glows in sapphire #1e3a8a, midnight indigo #1e1b4b and cyan #0e7490 at 0.08-0.16 alpha. The translucent
+   cards and rows read as neutral glass over them. */
 body {
-    background-color: #010011;
+    background-color: #07080b;
     background:
         radial-gradient(
             ellipse 55% 65% at 48% 35%,
-            rgba(30, 58, 138, 0.14) 0%,
+            rgba(30, 58, 138, 0.1) 0%,
             rgba(30, 58, 138, 0) 70%
         ),
         radial-gradient(
             ellipse 50% 55% at 0% 0%,
-            rgba(30, 27, 75, 0.45) 0%,
+            rgba(30, 27, 75, 0.16) 0%,
             rgba(30, 27, 75, 0) 70%
         ),
         radial-gradient(
             ellipse 45% 55% at 100% 100%,
-            rgba(14, 116, 144, 0.12) 0%,
+            rgba(14, 116, 144, 0.08) 0%,
             rgba(14, 116, 144, 0) 70%
         ),
         linear-gradient(
             90deg,
-            rgba(1, 0, 17, 1) 0%,
-            rgba(1, 0, 17, 1) 25%,
-            rgba(15, 41, 74, 0.55) 48%,
-            rgba(1, 0, 17, 1) 91%,
-            rgba(2, 18, 26, 1) 100%
+            rgba(7, 8, 11, 1) 0%,
+            rgba(7, 8, 11, 1) 25%,
+            rgba(15, 41, 74, 0.22) 48%,
+            rgba(7, 8, 11, 1) 91%,
+            rgba(6, 13, 17, 1) 100%
         ),
-        #010011;
+        #07080b;
     background-attachment: fixed;
     background-size: 100% 100%;
 }

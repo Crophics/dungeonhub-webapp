@@ -6,7 +6,7 @@ import sharp from "sharp"
 const logo = readFileSync("public/logo.svg")
 // Heavier strokes and no facet lines, for favicon sizes where the full emblem gets thin.
 const small = readFileSync("scripts/brand/logo-small.svg")
-const background = "#010011"
+const background = "#07080b"
 
 const render = (svg, size) => sharp(svg, { density: 400 }).resize(size, size).png().toBuffer()
 
@@ -54,7 +54,7 @@ writeFileSync(
 const og = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1530"/><stop offset="0.6" stop-color="#010011"/><stop offset="1" stop-color="#010011"/>
+      <stop offset="0" stop-color="#0b1530"/><stop offset="0.6" stop-color="#07080b"/><stop offset="1" stop-color="#07080b"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>

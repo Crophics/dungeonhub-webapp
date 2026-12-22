@@ -1,21 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="b" x1="60" y1="16" x2="196" y2="250" gradientUnits="userSpaceOnUse">
+    <linearGradient id="b" x1="56" y1="16" x2="200" y2="240" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#7dd3fc"/><stop offset="0.45" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/>
     </linearGradient>
   </defs>
-  <!-- simplified for 16-32px: heavier ring, one crossbar, four thick bars and points, no rays or highlights -->
-  <circle cx="128" cy="116" r="96" fill="none" stroke="url(#b)" stroke-width="30"/>
-  <g stroke="#020617" stroke-width="12" stroke-linejoin="miter" fill="none">
-    <path d="M70 60 H96 V198 L104 198 L83 252 L62 198 L70 198 Z M160 60 H186 V198 L194 198 L173 252 L152 198 L160 198 Z"/>
-  </g>
-  <g fill="#e0f2fe">
-    <path d="M70 60 H96 V198 L104 198 L83 252 L62 198 L70 198 Z"/>
-    <path d="M160 60 H186 V198 L194 198 L173 252 L152 198 L160 198 Z"/>
-  </g>
-  <g fill="url(#b)">
-    <path d="M115 60 H141 V200 L128 236 L115 200 Z"/>
-    <rect x="70" y="124" width="116" height="20"/>
-    <path d="M44 42 H212 L204 74 H52 Z"/>
-  </g>
+  <!-- simplified for 16-32px: heavier ring, flared lintel, one crossbar, three thick bars with points, no sweeps -->
+  <circle cx="128" cy="128" r="112" fill="none" stroke="url(#b)" stroke-width="28"/>
+  <path d="M54 52 H202 L188 84 H68 Z" fill="url(#b)"/>
+  <rect x="70" y="116" width="116" height="20" fill="url(#b)"/>
+  <path d="M77 84 H99 V166 L108.9 166 L88 200 L67.1 166 L77 166 Z M117 84 H139 V166 L148.9 166 L128 200 L107.1 166 L117 166 Z M157 84 H179 V166 L188.9 166 L168 200 L147.1 166 L157 166 Z" fill="#e0f2fe"/>
 </svg>
