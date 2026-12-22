@@ -95,5 +95,5 @@ export const viewport: Viewport = {
     initialScale: 1,
     maximumScale: 1,
     userScalable: false,
-    themeColor: "#020617"
+    themeColor: "#09090b"
 }
