@@ -146,14 +146,14 @@ html body[data-scroll-locked] {
     /* sizing */
     --radius: 0.5rem;
     --header-height: 4rem;
-    --footer-height: 5rem;
+    --footer-height: 3.75rem;
     --min-body-height: calc(100svh - (var(--header-height)) - (var(--footer-height)));
 }
 
-/* the footer credit and disclaimer wrap on narrow screens */
+/* the footer attribution wraps to two lines on narrow screens */
 @media (width < 40rem) {
     :root {
-        --footer-height: 6rem;
+        --footer-height: 5rem;
     }
 }
 
