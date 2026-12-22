@@ -4279,6 +4279,8 @@ export interface components {
       readonly activityId: number;
       readonly freshClears: number;
       readonly clears: number;
+      /** @description Clears from before 2022-05-24, when full clears were not reliably recorded. Not part of clears or any leaderboard, and 0 until the profile has been opened once. */
+      readonly olderClears: number;
       readonly sherpas: number;
       readonly fastestInstance: components["schemas"]["Instance"];
     };

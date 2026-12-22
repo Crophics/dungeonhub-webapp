@@ -135,6 +135,17 @@ export const RaidsWrapper = () => {
         return totals
     }, [usesApiTotals, players])
 
+    const olderClearsByRaid = useMemo(() => {
+        const totals = new Collection<number, number>()
+        players.forEach(p => {
+            Object.entries(p.stats.activity).forEach(([activityId, stats]) => {
+                const raidId = Number(activityId)
+                totals.set(raidId, (totals.get(raidId) ?? 0) + stats.olderClears)
+            })
+        })
+        return totals
+    }, [players])
+
     const { validatedSearchParams, set } = useQueryParams<{
         tab: TabTitle
     }>()
@@ -172,6 +183,7 @@ export const RaidsWrapper = () => {
                                     leaderboardEntry={leaderboardEntriesByRaid?.get(raidId) ?? null}
                                     isExpanded={isExpanded}
                                     minimumClears={totalClearsByRaid?.get(raidId)}
+                                    olderClears={olderClearsByRaid.get(raidId)}
                                 />
                             </RaidCardContext>
                         ))}
@@ -201,6 +213,7 @@ export const RaidsWrapper = () => {
         activitiesByRaid,
         leaderboardEntriesByRaid,
         totalClearsByRaid,
+        olderClearsByRaid,
         isExpanded,
         membershipIds
     ])

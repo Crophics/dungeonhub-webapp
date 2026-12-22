@@ -27,12 +27,15 @@ import styles from "./raids.module.css"
 export default function RaidCard({
     leaderboardEntry,
     isExpanded,
-    minimumClears = 0
+    minimumClears = 0,
+    olderClears = 0
 }: {
     leaderboardEntry: RaidHubWorldFirstEntry | null
     isExpanded?: boolean
     /** Clears known before all of their runs are listed, while the profile is still loading */
     minimumClears?: number
+    /** Clears from before May 2022, whose runs are not stored. Shown apart from the total. */
+    olderClears?: number
 }) {
     const { activities, isLoadingActivities, raidId, versionId } = useRaidCardContext()
     const { getVersionString, getActivityDefinition } = useRaidHubManifest()
@@ -190,6 +193,12 @@ export default function RaidCard({
                         />
                     </div>
                 </div>
+                {olderClears > 0 && !isLoadingActivities && (
+                    <p className="text-secondary text-right text-xs">
+                        +{formattedNumber(olderClears, locale)}{" "}
+                        {olderClears === 1 ? "clear" : "clears"} before May 2022
+                    </p>
+                )}
 
                 <div className={styles.timings}>
                     <BigNumberStatItem
