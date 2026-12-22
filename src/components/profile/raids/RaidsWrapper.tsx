@@ -1,7 +1,7 @@
 "use client"
 
 import { Collection } from "@discordjs/collection"
-import { useCallback, useMemo } from "react"
+import { useCallback, useEffect, useMemo, useRef } from "react"
 import styled from "styled-components"
 import { usePageProps } from "~/components/PageWrapper"
 import { TabSelector } from "~/components/TabSelector"
@@ -75,6 +75,14 @@ export const RaidsWrapper = () => {
         isLoading: isLoadingActivities,
         refresh: refreshActivities
     } = useRaidHubActivities(membershipIds)
+
+    // When a profile first appears (it was just crawled after a not-found visit), reload its history
+    const loadedPlayers = players.length
+    const previousLoadedPlayers = useRef(loadedPlayers)
+    useEffect(() => {
+        if (loadedPlayers > previousLoadedPlayers.current) refreshActivities()
+        previousLoadedPlayers.current = loadedPlayers
+    }, [loadedPlayers, refreshActivities])
 
     const { listedDungeonIds } = useRaidHubManifest()
 
@@ -178,7 +186,11 @@ export const RaidsWrapper = () => {
 
     return (
         <FilterContextProvider>
-            <ProfileError error={playerErrors.find(e => e instanceof RaidHubError)} />
+            {/* Linked accounts without Destiny data of their own are never in the database, so the error
+                only shows when none of the profile's accounts loaded */}
+            {players.length === 0 && (
+                <ProfileError error={playerErrors.find(e => e instanceof RaidHubError)} />
+            )}
             <Flex
                 $direction="row"
                 $padding={0}

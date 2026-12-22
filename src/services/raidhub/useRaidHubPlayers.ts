@@ -1,7 +1,7 @@
 import { useQueries, useQuery } from "@tanstack/react-query"
 import { useSession } from "~/hooks/app/useSession"
 import { getRaidHubApi } from "~/services/raidhub/common"
-import { type RaidHubError } from "./RaidHubError"
+import { RaidHubError } from "./RaidHubError"
 import { type RaidHubPlayerProfileResponse } from "./types"
 
 export function useRaidHubPlayers(
@@ -29,7 +29,16 @@ export function useRaidHubPlayers(
                         headers: authHeaders
                     }
                 ).then(res => res.response),
-            queryKey: ["raidhub", "player", membershipId] as const
+            queryKey: ["raidhub", "player", membershipId] as const,
+            // A first visit to a profile makes the API crawl it from Bungie, so a not-found profile is
+            // checked again every few seconds for about a minute instead of staying not found.
+            refetchInterval: (
+                _data: RaidHubPlayerProfileResponse | undefined,
+                query: { state: { error: unknown; errorUpdateCount: number } }
+            ) =>
+                isNotFound(query.state.error) && query.state.errorUpdateCount < NOT_FOUND_RECHECKS
+                    ? NOT_FOUND_RECHECK_MS
+                    : false
         })),
         ...opts,
         ...(session.status === "loading" ? { enabled: false } : {})
@@ -47,6 +56,12 @@ export function useRaidHubPlayers(
         errors: queries.map(q => q.error)
     }
 }
+
+const NOT_FOUND_RECHECK_MS = 5_000
+const NOT_FOUND_RECHECKS = 12
+
+const isNotFound = (error: unknown) =>
+    error instanceof RaidHubError && error.errorCode === "PlayerNotFoundError"
 
 export const useRaidHubPlayer = (
     membershipId: string,
