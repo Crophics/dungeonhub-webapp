@@ -737,6 +737,104 @@ export interface paths {
       };
     };
   };
+  "/player/{membershipId}/loading": {
+    /**
+     * /player/{membershipId}/loading
+     * @description How much of a player's history is still being loaded, with an estimate of the time left. An open profile
+     * page asks this every few seconds, which also keeps the profile ahead of profiles nobody is looking at.
+     */
+    get: {
+      parameters: {
+        path: {
+          membershipId: string;
+        };
+      };
+      responses: {
+        /** @description Success */
+        200: {
+          content: {
+            readonly "application/json": {
+              /** Format: date-time */
+              readonly minted: string;
+              /** @enum {boolean} */
+              readonly success: true;
+              readonly response: components["schemas"]["PlayerLoadingResponse"];
+            };
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          content: {
+            readonly "application/json": {
+              /** Format: date-time */
+              readonly minted: string;
+              /** @enum {boolean} */
+              readonly success: false;
+              /** @enum {string} */
+              readonly code: "ApiKeyError";
+              readonly error: components["schemas"]["ApiKeyError"];
+            };
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          content: {
+            readonly "application/json": {
+              /** Format: date-time */
+              readonly minted: string;
+              /** @enum {boolean} */
+              readonly success: false;
+              /** @enum {string} */
+              readonly code: "InsufficientPermissionsError";
+              readonly error: components["schemas"]["InsufficientPermissionsError"];
+            };
+          };
+        };
+        /** @description Not found */
+        404: {
+          content: {
+            readonly "application/json": {
+              /** Format: date-time */
+              readonly minted: string;
+              /** @enum {boolean} */
+              readonly success: false;
+              /** @enum {string} */
+              readonly code: "PathValidationError";
+              readonly error: components["schemas"]["PathValidationError"];
+            };
+          };
+        };
+        /** @description Too Many Requests */
+        429: {
+          content: {
+            readonly "application/json": {
+              /** Format: date-time */
+              readonly minted: string;
+              /** @enum {boolean} */
+              readonly success: false;
+              /** @enum {string} */
+              readonly code: "RateLimitError";
+              readonly error: components["schemas"]["RateLimitError"];
+            };
+          };
+        };
+        /** @description Internal Server Error */
+        500: {
+          content: {
+            readonly "application/json": {
+              /** Format: date-time */
+              readonly minted: string;
+              /** @enum {boolean} */
+              readonly success: false;
+              /** @enum {string} */
+              readonly code: "InternalServerError";
+              readonly error: components["schemas"]["InternalServerError"];
+            };
+          };
+        };
+      };
+    };
+  };
   "/player/{membershipId}/teammates": {
     /**
      * /player/{membershipId}/teammates
@@ -4165,6 +4263,18 @@ export interface components {
     readonly InstanceForPlayer: components["schemas"]["Instance"] & {
       readonly player: components["schemas"]["InstancePlayer"];
     };
+    readonly ProfileLoading: {
+      /** Format: int64 */
+      readonly membershipId: string;
+      /**
+       * @description none: not requested yet. reading: the player's history is being read, so the number of runs is not known yet. loading: runs are being saved. done: everything is saved.
+       * @enum {string}
+       */
+      readonly state: "none" | "reading" | "loading" | "done";
+      readonly runsLeft: number;
+      /** @description Estimated time until everything is saved, on the cautious side, or null while it is unknown. */
+      readonly secondsLeft: number | null;
+    };
     readonly PlayerProfileActivityStats: {
       readonly activityId: number;
       readonly freshClears: number;
@@ -4428,6 +4538,18 @@ export interface components {
       readonly worldFirstEntries: {
         [key: string]: components["schemas"]["WorldFirstEntry"];
       };
+    };
+    readonly PlayerLoadingResponse: {
+      /** Format: int64 */
+      readonly membershipId: string;
+      /**
+       * @description none: not requested yet. reading: the player's history is being read, so the number of runs is not known yet. loading: runs are being saved. done: everything is saved.
+       * @enum {string}
+       */
+      readonly state: "none" | "reading" | "loading" | "done";
+      readonly runsLeft: number;
+      /** @description Estimated time until everything is saved, on the cautious side, or null while it is unknown. */
+      readonly secondsLeft: number | null;
     };
     readonly PlayerTeammatesResponse: readonly components["schemas"]["Teammate"][];
     readonly PlayerInstancesResponse: readonly (components["schemas"]["Instance"] & {

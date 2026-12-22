@@ -18,6 +18,7 @@ import { bungieBannerEmblemUrl, bungieProfileIconUrl } from "~/util/destiny"
 import { fixClanName } from "~/util/destiny/fixClanName"
 import { getBungieDisplayName } from "~/util/destiny/getBungieDisplayName"
 import { decodeHtmlEntities } from "~/util/presentation/formatting"
+import { ProfileLoadingNote } from "../ProfileLoadingNote"
 import { CommunityProfiles } from "./CommunityProfiles"
 import { ProfileBadge } from "./ProfileBadge"
 import { UserCardSocials } from "./UserCardSocials"
@@ -185,6 +186,7 @@ export function UserCard() {
                     <UserCardSocials />
                 </div>
             </div>
+            <ProfileLoadingNote />
         </Card>
     )
 }

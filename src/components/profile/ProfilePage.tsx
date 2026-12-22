@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from "react"
 import { Loading } from "~/components/Loading"
 import { Flex } from "~/components/__deprecated__/layout/Flex"
+import { ProfileLoadingProvider } from "./ProfileLoadingProvider"
 import { RaidsWrapper } from "./raids/RaidsWrapper"
 import { CurrentActivity } from "./transitory/CurrentActivity"
 import { LatestRaid } from "./transitory/LatestRaid"
@@ -29,33 +30,35 @@ const TransitorySuspense = ({
 )
 
 export const ProfilePage = ({ destinyMembershipId }: { destinyMembershipId: string }) => (
-    <Flex $direction="column" $padding={0} $crossAxis="flex-start">
-        <Flex
-            $direction="column"
-            $padding={0}
-            $align="flex-start"
-            $crossAxis="stretch"
-            $fullWidth
-            style={{ columnGap: "4rem", maxWidth: "100%" }}>
-            <UserCard />
+    <ProfileLoadingProvider key={destinyMembershipId}>
+        <Flex $direction="column" $padding={0} $crossAxis="flex-start">
             <Flex
+                $direction="column"
                 $padding={0}
-                $direction="row"
-                $wrap
                 $align="flex-start"
                 $crossAxis="stretch"
-                style={{
-                    flexGrow: 1,
-                    flexBasis: "100%"
-                }}>
-                <Suspense key={destinyMembershipId} fallback={null}>
-                    <CurrentActivity />
-                </Suspense>
-                <TransitorySuspense destinyMembershipId={destinyMembershipId}>
-                    <LatestRaid />
-                </TransitorySuspense>
+                $fullWidth
+                style={{ columnGap: "4rem", maxWidth: "100%" }}>
+                <UserCard />
+                <Flex
+                    $padding={0}
+                    $direction="row"
+                    $wrap
+                    $align="flex-start"
+                    $crossAxis="stretch"
+                    style={{
+                        flexGrow: 1,
+                        flexBasis: "100%"
+                    }}>
+                    <Suspense key={destinyMembershipId} fallback={null}>
+                        <CurrentActivity />
+                    </Suspense>
+                    <TransitorySuspense destinyMembershipId={destinyMembershipId}>
+                        <LatestRaid />
+                    </TransitorySuspense>
+                </Flex>
             </Flex>
+            <RaidsWrapper />
         </Flex>
-        <RaidsWrapper />
-    </Flex>
+    </ProfileLoadingProvider>
 )

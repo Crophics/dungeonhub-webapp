@@ -12,6 +12,7 @@ import ToggleSwitch from "~/components/__deprecated__/reusable/ToggleSwitch"
 import { H4 } from "~/components/__deprecated__/typography/H4"
 import ReloadArrow from "~/components/icons/ReloadArrow"
 import { ProfileError } from "~/components/profile/ProfileError"
+import { useProfileLoading } from "~/components/profile/ProfileLoadingProvider"
 import { useRaidHubManifest } from "~/components/providers/RaidHubManifestManager"
 import { useLocalStorage } from "~/hooks/util/useLocalStorage"
 import { useQueryParams } from "~/hooks/util/useQueryParams"
@@ -114,6 +115,21 @@ export const RaidsWrapper = () => {
         return coll
     }, [activities, isLoadingActivities])
 
+    // While a history loads, the API already counts the clears that Bungie lists and that are not stored yet
+    const { isLoading: isProfileLoading } = useProfileLoading()
+    const totalClearsByRaid = useMemo(() => {
+        if (!isProfileLoading) return null
+
+        const totals = new Collection<number, number>()
+        players.forEach(p => {
+            Object.entries(p.stats.activity).forEach(([activityId, stats]) => {
+                const raidId = Number(activityId)
+                totals.set(raidId, (totals.get(raidId) ?? 0) + stats.clears)
+            })
+        })
+        return totals
+    }, [isProfileLoading, players])
+
     const { validatedSearchParams, set } = useQueryParams<{
         tab: TabTitle
     }>()
@@ -150,6 +166,7 @@ export const RaidsWrapper = () => {
                                 <RaidCard
                                     leaderboardEntry={leaderboardEntriesByRaid?.get(raidId) ?? null}
                                     isExpanded={isExpanded}
+                                    minimumClears={totalClearsByRaid?.get(raidId)}
                                 />
                             </RaidCardContext>
                         ))}
@@ -178,6 +195,7 @@ export const RaidsWrapper = () => {
         activities,
         activitiesByRaid,
         leaderboardEntriesByRaid,
+        totalClearsByRaid,
         isExpanded,
         membershipIds
     ])

@@ -94,6 +94,7 @@ export type ImageSize = Component<"ImageSize">
 export type RaidHubManifestResponse = Component<"ManifestResponse">
 export type RaidHubPlayerHistoryResponse = Component<"PlayerHistoryResponse">
 export type RaidHubPlayerProfileResponse = Component<"PlayerProfileResponse">
+export type RaidHubPlayerLoadingResponse = Component<"PlayerLoadingResponse">
 export type RaidHubAdminQueryResponse = Component<"AdminQueryResponse">
 export type RaidHubLeaderboardClanResponse = Component<"LeaderboardClanResponse">
 export type RaidHubTeammatesResponse = Component<"PlayerTeammatesResponse">

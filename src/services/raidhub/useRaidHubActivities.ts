@@ -168,16 +168,27 @@ export const useRaidHubActivities = (
     // first-page loading empties the list. Page arrays keep their identity until the query data
     // changes, which lets the merged collection be reused across unrelated renders.
     const pages = isLoading ? [] : queries.map(q => q.data?.activities)
+    // A refetched first page can point at a new older page. Until that page arrives the previous, longer list stays,
+    // so totals and graphs do not drop and jump back.
+    const playersKey = membershipIds.join()
+    const isWaitingForOlderPage =
+        !isLoading && queries.slice(membershipIds.length).some(q => q.isLoading)
     const mergedRef = useRef<{
+        playersKey: string
         pages: typeof pages
         activities: Collection<string, RaidHubInstanceForPlayer>
     } | null>(null)
-    if (
-        !mergedRef.current ||
-        mergedRef.current.pages.length !== pages.length ||
-        pages.some((page, i) => page !== mergedRef.current?.pages[i])
-    ) {
+    const isUnchanged =
+        mergedRef.current?.playersKey === playersKey &&
+        mergedRef.current.pages.length === pages.length &&
+        pages.every((page, i) => page === mergedRef.current?.pages[i])
+    const keepsPrevious =
+        isWaitingForOlderPage &&
+        mergedRef.current?.playersKey === playersKey &&
+        mergedRef.current.activities.size > pages.reduce((sum, p) => sum + (p?.length ?? 0), 0)
+    if (!mergedRef.current || !(isUnchanged || keepsPrevious)) {
         mergedRef.current = {
+            playersKey,
             pages,
             activities: new Collection(
                 pages

@@ -26,7 +26,9 @@ export function useRaidHubPlayers(
                     { membershipId: membershipId },
                     null,
                     {
-                        headers: authHeaders
+                        headers: authHeaders,
+                        // Totals change every few seconds while a profile loads, so check with the API
+                        cache: "no-cache"
                     }
                 ).then(res => res.response),
             queryKey: ["raidhub", "player", membershipId] as const,
@@ -80,7 +82,8 @@ export const useRaidHubPlayer = (
     return useQuery<RaidHubPlayerProfileResponse, RaidHubError>({
         queryFn: () =>
             getRaidHubApi("/player/{membershipId}/profile", { membershipId: membershipId }, null, {
-                headers: authHeaders
+                headers: authHeaders,
+                cache: "no-cache"
             }).then(res => res.response),
         queryKey: ["raidhub", "player", membershipId] as const,
         ...opts

@@ -26,10 +26,13 @@ import styles from "./raids.module.css"
 /** @deprecated */
 export default function RaidCard({
     leaderboardEntry,
-    isExpanded
+    isExpanded,
+    minimumClears = 0
 }: {
     leaderboardEntry: RaidHubWorldFirstEntry | null
     isExpanded?: boolean
+    /** Clears known before all of their runs are listed, while the profile is still loading */
+    minimumClears?: number
 }) {
     const { activities, isLoadingActivities, raidId, versionId } = useRaidCardContext()
     const { getVersionString, getActivityDefinition } = useRaidHubManifest()
@@ -177,7 +180,10 @@ export default function RaidCard({
                     )}
                     <div className={styles["graph-right"]}>
                         <BigNumberStatItem
-                            displayValue={activities?.filter(a => a.player.completed).size ?? 0}
+                            displayValue={Math.max(
+                                activities?.filter(a => a.player.completed).size ?? 0,
+                                minimumClears
+                            )}
                             isLoading={isLoadingActivities}
                             name={"Total\nClears"}
                             extraLarge={true}
