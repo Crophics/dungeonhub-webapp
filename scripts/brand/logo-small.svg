@@ -6,12 +6,7 @@
       <stop offset="1" stop-color="#2563eb"/>
     </linearGradient>
   </defs>
-  <!-- same emblem with a heavier ring for 16-32px favicons -->
-  <circle cx="128" cy="128" r="108" fill="none" stroke="url(#dh-grad)" stroke-width="22"/>
-  <g fill="url(#dh-grad)">
-    <path d="M58 58 H198 L188 78 H68 Z"/>
-    <rect x="73" y="108" width="110" height="16"/>
-    <rect x="73" y="144" width="110" height="16"/>
-    <path d="M73 78 H91 V176 L97 176 L82 194 L67 176 L73 176 Z M119 78 H137 V184 L143 184 L128 204 L113 184 L119 184 Z M165 78 H183 V176 L189 176 L174 194 L159 176 L165 176 Z"/>
-  </g>
+  <!-- same crest with a heavier ring and wider shards for 16-32px favicons -->
+  <path d="M144.89 21.33 A108 108 0 0 1 144.89 234.67 M111.11 234.67 A108 108 0 0 1 111.11 21.33" fill="none" stroke="url(#dh-grad)" stroke-width="20"/>
+  <path d="M128 44 L152 108 L128 206 L104 108 Z M82 84 L98 128 L82 188 L66 128 Z M174 84 L190 128 L174 188 L158 128 Z" fill="url(#dh-grad)"/>
 </svg>
