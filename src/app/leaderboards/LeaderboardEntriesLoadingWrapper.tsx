@@ -6,7 +6,9 @@ export const LeaderboardEntriesLoadingWrapper = ({
     icons,
     ...query
 }: UseLeaderboardResult & { icons?: Record<number, JSX.Element> }) => {
-    if (query.isFetching) {
+    // Not isFetching: server-rendered data older than staleTime refetches on the first client render, and showing the
+    // loading rows there would not match the server's HTML (hydration error)
+    if (query.isLoading) {
         return <LeaderboardEntriesLoading />
     } else {
         return <LeaderboardEntries entries={query.data ?? []} icons={icons} />
