@@ -94,14 +94,13 @@ const TableArea = styled(Panel)`
     position: relative;
     padding: 2em;
 
-    background: linear-gradient(
-        78deg,
-        rgba(1, 0, 17, 1) 0%,
-        rgba(1, 0, 17, 1) 25%,
-        rgb(19, 1, 10) 48%,
-        rgba(1, 0, 17, 1) 91%,
-        rgba(19, 3, 1, 1) 100%
-    );
+    background:
+        radial-gradient(
+            ellipse 70% 60% at 20% 0%,
+            rgba(12, 36, 72, 0.8) 0%,
+            rgba(12, 36, 72, 0) 70%
+        ),
+        linear-gradient(180deg, #040d21 0%, #020617 100%);
 `
 
 const Attribution = styled.div`

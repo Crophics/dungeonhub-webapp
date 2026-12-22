@@ -9,16 +9,16 @@
     -webkit-box-sizing: border-box;
 }
 
+/* Midnight navy backdrop (slate-950 #020617 into #040d21) with faint cool glows (#0c2448, #0a192f) so the
+   ambient light matches the sky-400 #38bdf8 / blue-600 #2563eb accents. */
 body {
-    background-color: #010011;
-    background: linear-gradient(
-        90deg,
-        rgba(1, 0, 17, 1) 0%,
-        rgba(1, 0, 17, 1) 25%,
-        rgba(23, 1, 13, 1) 48%,
-        rgba(1, 0, 17, 1) 91%,
-        rgba(19, 3, 1, 1) 100%
-    );
+    background-color: #020617;
+    background-image:
+        radial-gradient(ellipse 80% 55% at 15% -5%, rgba(12, 36, 72, 0.85) 0%, rgba(12, 36, 72, 0) 70%),
+        radial-gradient(ellipse 60% 50% at 95% 10%, rgba(10, 25, 47, 0.9) 0%, rgba(10, 25, 47, 0) 70%),
+        radial-gradient(ellipse 70% 45% at 50% 105%, rgba(12, 36, 72, 0.45) 0%, rgba(12, 36, 72, 0) 70%),
+        linear-gradient(180deg, #040d21 0%, #020617 60%);
+    background-attachment: fixed;
     background-size: 100% 100%;
 }
 
@@ -79,11 +79,11 @@ html body[data-scroll-locked] {
 
 :root {
     /* main colors */
-    --background: oklch(0.145 0 0);
+    --background: oklch(0.16 0.04 264); /* #040d21 */
     --foreground: oklch(0.985 0 0);
-    --card: oklch(0.29 0.0015 17.24 / 0.39);
+    --card: oklch(0.3 0.045 258 / 0.42);
     --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
+    --popover: oklch(0.2 0.04 262);
     --popover-foreground: oklch(0.985 0 0);
     /* text colors */
     --primary: oklch(0.922 0 0);
@@ -91,14 +91,14 @@ html body[data-scroll-locked] {
     --secondary: oklch(0.74 0 none);
     --secondary-foreground: oklch(0.985 0 0);
     /* muted */
-    --muted: oklch(0.269 0 0);
+    --muted: oklch(0.27 0.035 260);
     --muted-foreground: oklch(0.708 0 0);
     /* accent */
-    --accent: oklch(0.269 0 0);
+    --accent: oklch(0.29 0.045 258);
     --accent-foreground: oklch(0.985 0 0);
     /* theme colors */
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(0.29 0 0 / 0.98);
+    --border: oklch(0.34 0.04 256 / 0.9);
     --input: oklch(1 0 0 / 15%);
     /* DungeonHub accent scale: sky-300 #7dd3fc (links), sky-400 #38bdf8 (brand), sky-500 #0ea5e9 (rings),
        blue-600 #2563eb (solid fills under white text). */
@@ -114,12 +114,12 @@ html body[data-scroll-locked] {
     --chart-4: oklch(0.627 0.265 303.9);
     --chart-5: oklch(0.645 0.246 16.439);
     /* sidebar */
-    --sidebar: oklch(0.29 0 0 0.08);
-    --sidebar-background: oklch(0.21 0 none);
+    --sidebar: oklch(0.3 0.045 258 / 0.08);
+    --sidebar-background: oklch(0.19 0.04 262);
     --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.28 0.04 258);
     --sidebar-ring: oklch(0.685 0.169 237.323);
-    --sidebar-accent: oklch(0.38 0.0014 17.22 / 0.19);
+    --sidebar-accent: oklch(0.4 0.06 252 / 0.22);
     --sidebar-accent-foreground: oklch(0.985 0 0);
     /* sizing */
     --radius: 0.5rem;
